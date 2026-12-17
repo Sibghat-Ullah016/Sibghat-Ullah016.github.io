@@ -1,43 +1,69 @@
 /* ==========================================================================
-   Design Tokens — Dark-Mode-First Editorial Engineering Palette
+   Design Tokens — Obsidian Graphite & Editorial Cobalt (Dark Default)
+   + Warm Architectural Paper (Light Mode)
    ========================================================================== */
 
 :root {
-  /* Dark theme (default) */
-  --bg: #0b1120;
-  --bg-elevated: #111827;
-  --bg-subtle: #162033;
-  --bg-code: rgba(56, 189, 248, 0.1);
-  --bg-glass: rgba(11, 17, 32, 0.86);
-  --hero-glow: radial-gradient(
-    ellipse 70% 55% at 20% 0%,
-    rgba(56, 189, 248, 0.14),
-    rgba(16, 185, 129, 0.05) 45%,
-    transparent 75%
+  color-scheme: dark;
+
+  /* Dark Mode: Obsidian Graphite (Zero blue-navy cast) */
+  --bg: #09090b;
+  --bg-elevated: #111216;
+  --bg-subtle: #171920;
+  --bg-code: rgba(91, 124, 250, 0.12);
+  --bg-glass: rgba(9, 9, 11, 0.78);
+  --bg-badge-glass: rgba(17, 18, 22, 0.82);
+
+  /* Crisp Low-Opacity Hairline Borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --border-code: rgba(91, 124, 250, 0.28);
+  --border-portrait: rgba(255, 255, 255, 0.12);
+
+  /* Typography Ink Hierarchy */
+  --text: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  /* Editorial Monochrome Primary CTA */
+  --cta-bg: #f4f4f5;
+  --cta-bg-hover: #ffffff;
+  --cta-text: #09090b;
+
+  /* Curated Accents: Editorial Cobalt + Muted Champagne */
+  --accent: #5b7cfa;
+  --accent-soft: rgba(91, 124, 250, 0.14);
+  --warm: #d4b483;
+  --warm-soft: rgba(212, 180, 131, 0.12);
+
+  /* Semantic Status (Live availability dot + verified metrics) */
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --live-dot: #10b981;
+  --live-dot-soft: rgba(16, 185, 129, 0.18);
+  --amber: #d4b483;
+  --amber-soft: rgba(212, 180, 131, 0.13);
+
+  /* Role Subtitle Editorial Gradient */
+  --role-gradient: linear-gradient(95deg, #f4f4f5 0%, #8ea4ff 52%, #d4b483 100%);
+
+  /* Diagram & Portrait Surface Framing */
+  --diagram-frame-bg: #f8f8f7;
+  --diagram-frame-ring: rgba(255, 255, 255, 0.1);
+  --portrait-vignette: linear-gradient(
+    180deg,
+    transparent 62%,
+    rgba(9, 9, 11, 0.42) 100%
   );
 
-  --border: rgba(148, 163, 184, 0.17);
-  --border-hover: rgba(56, 189, 248, 0.48);
-  --border-code: rgba(56, 189, 248, 0.24);
+  /* Tactile Specular Elevation Shadows */
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-dialog: 0 24px 64px rgba(0, 0, 0, 0.78);
 
-  --text: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.13);
-  --emerald: #10b981;
-  --emerald-soft: rgba(16, 185, 129, 0.13);
-  --amber: #f59e0b;
-  --amber-soft: rgba(245, 158, 11, 0.13);
-
-  --diagram-frame-bg: #f8fafc;
-  --diagram-frame-ring: rgba(148, 163, 184, 0.28);
-
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 30px rgba(2, 6, 23, 0.42);
-  --shadow-hover: 0 4px 12px rgba(2, 6, 23, 0.5), 0 16px 36px rgba(56, 189, 248, 0.08);
-  --shadow-dialog: 0 24px 64px rgba(2, 6, 23, 0.78);
-
+  /* Editorial Typography */
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
@@ -46,42 +72,59 @@
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --container-max: 1120px;
-  --nav-height: 68px;
+  --container-max: 1180px;
+  --nav-height: 64px;
 }
 
 [data-theme="light"] {
-  --bg: #f8fafc;
+  color-scheme: light;
+
+  /* Light Mode: Warm Architectural Paper */
+  --bg: #faf9f7;
   --bg-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-code: rgba(2, 132, 199, 0.08);
-  --bg-glass: rgba(248, 250, 252, 0.88);
-  --hero-glow: radial-gradient(
-    ellipse 70% 55% at 20% 0%,
-    rgba(2, 132, 199, 0.09),
-    rgba(5, 150, 105, 0.04) 45%,
-    transparent 75%
-  );
+  --bg-subtle: #f3f1ed;
+  --bg-code: rgba(37, 78, 219, 0.08);
+  --bg-glass: rgba(250, 249, 247, 0.84);
+  --bg-badge-glass: rgba(255, 255, 255, 0.88);
 
-  --border: rgba(15, 23, 42, 0.12);
-  --border-hover: rgba(2, 132, 199, 0.45);
-  --border-code: rgba(2, 132, 199, 0.22);
+  --border: rgba(17, 19, 24, 0.09);
+  --border-hover: rgba(17, 19, 24, 0.18);
+  --border-code: rgba(37, 78, 219, 0.22);
+  --border-portrait: rgba(17, 19, 24, 0.1);
 
-  --text: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #475569;
+  --text: #111318;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
 
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.1);
+  --cta-bg: #111318;
+  --cta-bg-hover: #1f232c;
+  --cta-text: #faf9f7;
+
+  --accent: #254edb;
+  --accent-soft: rgba(37, 78, 219, 0.09);
+  --warm: #b48a5a;
+  --warm-soft: rgba(180, 138, 90, 0.12);
+
   --emerald: #059669;
-  --emerald-soft: rgba(5, 150, 105, 0.1);
-  --amber: #b45309;
-  --amber-soft: rgba(217, 119, 6, 0.1);
+  --emerald-soft: rgba(5, 150, 105, 0.09);
+  --live-dot: #059669;
+  --live-dot-soft: rgba(5, 150, 105, 0.15);
+  --amber: #9a6b35;
+  --amber-soft: rgba(180, 138, 90, 0.14);
+
+  --role-gradient: linear-gradient(95deg, #111318 0%, #254edb 55%, #9a6b35 100%);
 
   --diagram-frame-bg: #ffffff;
-  --diagram-frame-ring: rgba(15, 23, 42, 0.12);
+  --diagram-frame-ring: rgba(17, 19, 24, 0.09);
+  --portrait-vignette: linear-gradient(
+    180deg,
+    transparent 68%,
+    rgba(17, 19, 24, 0.24) 100%
+  );
 
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 10px 24px rgba(15, 23, 42, 0.06);
-  --shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.09);
-  --shadow-dialog: 0 24px 60px rgba(15, 23, 42, 0.25);
+  --shadow-card: 0 1px 2px rgba(17, 19, 24, 0.04),
+    0 8px 24px rgba(17, 19, 24, 0.06);
+  --shadow-hover: 0 4px 12px rgba(17, 19, 24, 0.07),
+    0 14px 32px rgba(17, 19, 24, 0.09);
+  --shadow-dialog: 0 24px 60px rgba(17, 19, 24, 0.22);
 }

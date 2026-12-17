@@ -19,11 +19,11 @@ ASSETS_DIR = ROOT / "assets"
 
 FAVICON_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E"
-    "%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' "
-    "stroke-opacity='0.45' stroke-width='2'/%3E"
+    "%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E"
+    "%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%235B7CFA' "
+    "stroke-opacity='0.55' stroke-width='2'/%3E"
     "%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' "
-    "font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E"
+    "font-size='26' font-weight='700' fill='%23F4F4F5'%3ESU%3C/text%3E%3C/svg%3E"
 )
 
 ICONS: dict[str, str] = {
@@ -86,9 +86,9 @@ def icon(name: str, extra_class: str = "") -> str:
 
 
 def prepare_profile_media() -> dict:
-    """Locate assets/profile.{jpg,jpeg,png,webp} and emit natural WebP variants."""
+    """Locate assets/profile.{jpg,jpeg,webp} and emit natural WebP variants."""
     source_path: Path | None = None
-    for candidate in ("profile.jpg", "profile.jpeg", "profile.png", "profile.webp"):
+    for candidate in ("profile.jpg", "profile.jpeg", "profile.webp"):
         p = ASSETS_DIR / candidate
         if p.is_file():
             source_path = p
@@ -398,6 +398,7 @@ def render_page(
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}" />
   <meta name="author" content="{esc(profile['name'])}" />
+  <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="{esc(site['themeColorDark'])}" />
   <link rel="canonical" href="{esc(canonical_url)}" />
 
@@ -420,7 +421,7 @@ def render_page(
   <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
 
   <!-- Prevent dark/light theme flash before paint -->
   <script>
@@ -431,7 +432,7 @@ def render_page(
           document.documentElement.setAttribute("data-theme", saved);
           if (saved === "light") {{
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", "#F8FAFC");
+            if (m) m.setAttribute("content", "#FAF9F7");
           }}
         }}
       }} catch (_e) {{}}
@@ -448,6 +449,7 @@ def render_page(
 <body>
   <div class="bg-ambient" aria-hidden="true">
     <div class="bg-grid"></div>
+    <div class="bg-grid-shimmer"></div>
     <div class="bg-aurora"></div>
   </div>
 
@@ -610,24 +612,22 @@ def build_home(data: dict, profile_media: dict) -> str:
     systems_cards = "\n".join(render_project_card(p) for p in systems)
     portrait_html = render_portrait(profile_media, profile, loading="eager")
 
-    main_html = f"""    <section class="hero">
+    main_html = f"""    <section class="hero-section">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="hero-meta">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Open to AI/ML &amp; Python Systems Roles · {esc(profile['location'])}</span>
+              <span>Open to AI/ML Roles · Sargodha, PK</span>
             </div>
 
             <h1 class="hero-title" data-type-once>{esc(profile['name'])}</h1>
-            <p class="hero-role">
-              Applied AI/ML <span class="hero-role-accent">&amp; Python Systems Engineer</span>
-            </p>
+            <p class="hero-role">{esc(profile['positioning'])}</p>
             <p class="hero-thesis">
               {esc(profile['thesis'])}
             </p>
 
-            <div class="cta-row" style="align-items:center;">
+            <div class="cta-row hero-ctas">
               <a class="btn btn-primary" href="/projects/{esc(flagship['slug'])}/">
                 <span>Explore Flagship Case Study</span>{icon("arrow-right", "icon-sm")}
               </a>
@@ -644,7 +644,7 @@ def build_home(data: dict, profile_media: dict) -> str:
             {portrait_html}
             <div class="portrait-badges" aria-label="Verified flagship highlights">
               <span class="float-badge float-badge-top">
-                <span class="float-badge-dot is-sky" aria-hidden="true"></span>
+                <span class="float-badge-dot is-cobalt" aria-hidden="true"></span>
                 <span>~121 ms CPU Inference</span>
               </span>
               <span class="float-badge float-badge-bottom">
@@ -1324,7 +1324,7 @@ def build_contact(data: dict) -> str:
 
 def build_404(data: dict) -> str:
     profile = data["profile"]
-    main_html = f"""    <section class="hero">
+    main_html = f"""    <section class="hero-section">
       <div class="container">
         <span class="eyebrow">HTTP 404 · Route Not Found</span>
         <h1 class="hero-title">Page Not Found</h1>

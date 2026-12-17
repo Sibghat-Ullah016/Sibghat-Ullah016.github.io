@@ -39,11 +39,13 @@ Sibghat-Ullah016.github.io/
 │   ├── contact.js                  # On-click mailto + clipboard Copy Email with aria-live toast
 │   └── motion.js                   # Single-pass typing, IntersectionObserver reveals, rAF spotlight
 ├── assets/
-│   ├── profile.{png,jpg,webp}      # Natural portrait source (auto-converted to 400w/800w WebP)
+│   ├── profile.jpg                 # Natural portrait source (auto-converted to 400w/800w WebP)
+│   ├── profile-400.webp
+│   ├── profile-800.webp
 │   ├── hybrid_architecture.png     # Full-resolution 3030x1590 fallback & lightbox asset
 │   ├── hybrid_architecture-800.webp
 │   ├── hybrid_architecture-1400.webp
-│   └── og-card.png                 # Dedicated 1200x630 dark-slate OpenGraph social card
+│   └── og-card.png                 # Dedicated 1200x630 Obsidian Graphite OpenGraph social card
 ├── index.html, 404.html, projects/, about/, contact/
 ├── .gitignore
 └── README.md

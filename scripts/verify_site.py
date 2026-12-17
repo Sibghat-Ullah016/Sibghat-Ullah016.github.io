@@ -241,14 +241,40 @@ def main() -> int:
         if "TODO" in text or "placeholderLabel" in text:
             failures.append(f"{rel}: Contains placeholder/TODO text")
 
-    # 5. Verify SEO-safe hero typing markup and profile portrait assets
+    # 5. Verify SEO-safe hero typing markup, color-scheme, zero-cyan sweep, svh safety, and profile.jpg assets
     home_html = (ROOT / "index.html").read_text(encoding="utf-8")
     if 'data-type-once>Sibghat Ullah</h1>' not in home_html:
         failures.append("index.html: Expected pre-rendered literal <h1 ... data-type-once>Sibghat Ullah</h1>")
+    if 'name="color-scheme" content="dark light"' not in home_html:
+        failures.append("index.html: Missing <meta name='color-scheme' content='dark light'>")
+
+    # Zero-cyan & zero-stale-profile.png sweep across all CSS, JS, JSON, build.py, and generated HTML
+    cyan_pat = re.compile(
+        r"(#38bdf8|#0284c7|#0b1120|%2338bdf8|%230b1120|56,\s*189,\s*248|2,\s*132,\s*199)",
+        re.I,
+    )
+    sweep_files = (
+        list((ROOT / "css").glob("*.css"))
+        + list((ROOT / "js").glob("*.js"))
+        + [ROOT / "data" / "portfolio.json", ROOT / "scripts" / "build.py"]
+        + [ROOT / rel for rel in EXPECTED_PAGES]
+    )
+    for sf in sweep_files:
+        txt = sf.read_text(encoding="utf-8")
+        rel_s = str(sf.relative_to(ROOT))
+        cyan_hits = cyan_pat.findall(txt)
+        if cyan_hits:
+            failures.append(f"{rel_s}: Stale neon-cyan/navy color literal found: {sorted(set(cyan_hits))}")
+        if "profile.png" in txt:
+            failures.append(f"{rel_s}: Stale reference to profile.png found")
+        if sf.suffix == ".css" and re.search(r"\b100vh\b", txt):
+            failures.append(f"{rel_s}: Raw 100vh found (use svh for mobile viewport safety)")
+
+    print("OK: Zero-cyan sweep, zero stale profile.png refs, color-scheme meta, and svh checks passed")
 
     profile_originals = [
         p for p in (ROOT / "assets").glob("profile.*")
-        if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"} and "-" not in p.stem
+        if p.suffix.lower() in {".jpg", ".jpeg", ".webp"} and "-" not in p.stem
     ]
     if profile_originals:
         webp_400 = ROOT / "assets" / "profile-400.webp"
@@ -272,7 +298,7 @@ def main() -> int:
 
     print(
         f"ALL CHECKS PASSED: {len(EXPECTED_PAGES)} HTML pages, css/motion.css & js/motion.js wired everywhere, "
-        "0 broken paths, 0 raw backticks, 0 skipped headings, 0 privacy/PII leaks."
+        "0 stale cyan/navy literals, 0 stale profile.png refs, 0 broken paths, 0 raw backticks, 0 skipped headings, 0 privacy/PII leaks."
     )
     return 0
 

@@ -2,8 +2,8 @@
   "use strict";
 
   const STORAGE_KEY = "su-theme";
-  const DARK_META = "#0B1120";
-  const LIGHT_META = "#F8FAFC";
+  const DARK_META = "#09090B";
+  const LIGHT_META = "#FAF9F7";
 
   function getTheme() {
     return document.documentElement.getAttribute("data-theme") === "light"
