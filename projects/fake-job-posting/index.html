@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Job Posting Detector — Case Study | Sibghat Ullah</title>
+  <meta name="description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta name="author" content="Sibghat Ullah" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://sibghat-ullah016.github.io/projects/fake-job-posting/" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sibghat-ullah016.github.io/projects/fake-job-posting/" />
+  <meta property="og:title" content="Fake Job Posting Detector — Case Study | Sibghat Ullah" />
+  <meta property="og:description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fake Job Posting Detector — Case Study | Sibghat Ullah" />
+  <meta name="twitter:description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+
+  <!-- Prevent dark/light theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("su-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          if (saved === "light") {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#F8FAFC");
+          }
+        }
+      } catch (_e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
+  <script defer src="/js/theme.js"></script>
+  <script defer src="/js/nav.js"></script>
+  <script defer src="/js/contact.js"></script>
+  <script defer src="/js/motion.js"></script>
+  <script defer src="/js/lightbox.js"></script>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-aurora"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Sibghat Ullah — Home">
+        <span class="brand-badge" aria-hidden="true">SU</span>
+        <span>Sibghat Ullah</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span data-theme-label>Light</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-panel" class="mobile-menu-panel">
+      <ul>
+        <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <a class="breadcrumb" href="/projects/">
+          <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span>
+        </a>
+        <div>
+          <span class="eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
+        </div>
+        <h1 class="page-title">Fake Job Posting Detector</h1>
+        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">2-Layer Hybrid ML + Policy Guardrail System</p>
+        <p class="page-lead">End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.</p>
+
+        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>PyTorch MLP</li><li>scikit-learn</li><li>StratifiedGroupKFold</li><li>Calibration</li><li>Streamlit</li><li>SHA-256</li></ul>
+
+        <div class="cta-row">
+          <a class="btn btn-primary btn-sm" href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/" target="_blank" rel="noopener noreferrer"><svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Open Live Streamlit Demo</span></a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg><span>Release v1.0.0 (SHA-256)</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="overview-heading">
+      <div class="container">
+        <h2 id="overview-heading" class="sr-only">Problem and Architecture Overview</h2>
+        <div class="case-narrative" data-reveal-group>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Problem Context</span>
+            <h3 class="project-title" style="font-size:1.1rem;">Real-World Constraints</h3>
+            <p class="project-summary" style="margin:0;">Public job boards suffer from heavily imbalanced fraudulent listings (under 5% positive class), and historical benchmark datasets like EMSCAD (2012–2014) fail silently on modern scams involving crypto rails, upfront fees, or encrypted chat onboarding. Standard academic solutions inflate scores through random-split company leakage and ship uncalibrated logits that break on consumer CPU hardware.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Design Approach</span>
+            <h3 class="project-title" style="font-size:1.1rem;">Architecture &amp; Hardware Tradeoffs</h3>
+            <p class="project-summary" style="margin:0;">Instead of fine-tuning a heavy transformer (e.g., DeBERTa) that demands GPU memory and adds second-scale CPU latency, Layer 1 pairs unified TF-IDF n-grams + structured encoding with a compact PyTorch MLP (5.27 MB, ~121 ms CPU). Layer 2 runs deterministic 2024–2026 scam-policy rules completely independently—never mutating Layer 1&#x27;s calibrated probability—so reviewers inspect both the statistical risk score and explicit policy evidence side-by-side.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">System Architecture</span>
+          <h2 id="arch-heading" class="section-title">2-Layer Hybrid Architecture Diagram</h2>
+        </div>
+        <figure class="diagram-figure" data-reveal>
+          <div class="diagram-toolbar">
+            <span>2-Layer Hybrid Architecture Diagram</span>
+            <button type="button" class="icon-btn" data-open-lightbox aria-label="Expand architecture diagram fullscreen">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Zoom Fullscreen</span>
+            </button>
+          </div>
+          <div class="diagram-canvas">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="/assets/hybrid_architecture-800.webp 800w, /assets/hybrid_architecture-1400.webp 1400w"
+                sizes="(max-width: 767px) 92vw, 1040px"
+              />
+              <img
+                src="/assets/hybrid_architecture.png"
+                alt="2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict."
+                width="3030"
+                height="1590"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <figcaption class="diagram-caption">Design Principle: Layer 2 never alters Layer 1 probability — both the ML risk score and triggered policy evidence are surfaced side-by-side.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="metrics-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Verified Production Metrics</span>
+          <h2 id="metrics-heading" class="section-title">Measured Performance vs. Baseline</h2>
+        </div>
+        <div class="metrics-grid" data-reveal-group>
+          <div class="metric-box" data-reveal>
+            <div class="metric-label">PR-AUC</div>
+            <div class="metric-value">0.9011</div>
+            <div class="metric-detail">Imbalanced fraud precision-recall</div>
+          </div>
+          <div class="metric-box is-highlight" data-reveal>
+            <div class="metric-label">Fraud F1</div>
+            <div class="metric-value">84.10%</div>
+            <div class="metric-detail">Up from 64.35% baseline (+19.75 pts)</div>
+          </div>
+          <div class="metric-box" data-reveal>
+            <div class="metric-label">ROC-AUC</div>
+            <div class="metric-value">0.9853</div>
+            <div class="metric-detail">Ranking discrimination</div>
+          </div>
+          <div class="metric-box" data-reveal>
+            <div class="metric-label">CPU Latency</div>
+            <div class="metric-value">~121 ms</div>
+            <div class="metric-detail">Single-posting inference on CPU</div>
+          </div>
+          <div class="metric-box" data-reveal>
+            <div class="metric-label">Artifact Size</div>
+            <div class="metric-value">5.27 MB</div>
+            <div class="metric-detail">SHA-256 verified · GitHub Releases v1.0.0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="audit" class="section" aria-labelledby="audit-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Generalization &amp; Calibration Audit</span>
+          <h2 id="audit-heading" class="section-title">6-Issue Honest Robustness Audit</h2>
+          <p class="section-desc">Headline random-split metrics hide distribution shift. Below is the exact 6-issue generalization, calibration, and robustness audit completed before shipping.</p>
+        </div>
+        <div class="grid-2" data-reveal-group>
+          <article class="audit-item" data-tone="caution" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+                <h3 class="audit-item-title">01. Unseen-Company Decay (<code>StratifiedGroupKFold</code>)</h3>
+              </div>
+              <span class="audit-pill">0.6927 PR-AUC · 62.57% F1</span>
+            </div>
+            <p class="audit-item-detail">Grouping splits by company exposes realistic performance decay when evaluating postings from employers never seen during training—reported transparently instead of hidden behind random splits.</p>
+          </article>          <article class="audit-item" data-tone="verified" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                <h3 class="audit-item-title">02. Strict Nested Cross-Validation</h3>
+              </div>
+              <span class="audit-pill">83.81% Fraud F1</span>
+            </div>
+            <p class="audit-item-detail">Verified that preprocessing, TF-IDF fitting, feature scaling, and threshold tuning stay strictly inside inner folds with zero target or vocabulary leakage.</p>
+          </article>          <article class="audit-item" data-tone="verified" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                <h3 class="audit-item-title">03. Probability Calibration</h3>
+              </div>
+              <span class="audit-pill">Brier 0.0164 · ECE 0.0218</span>
+            </div>
+            <p class="audit-item-detail">Evaluated predicted fraud probabilities against empirical frequencies so risk thresholds reflect genuine posterior likelihoods rather than overconfident logits.</p>
+          </article>          <article class="audit-item" data-tone="verified" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                <h3 class="audit-item-title">04. Startup Shortcut Invariance</h3>
+              </div>
+              <span class="audit-pill">0 / 50 Flips</span>
+            </div>
+            <p class="audit-item-detail">Stress-tested against 50 legitimate early-stage startup postings to confirm the classifier does not lazily penalize missing company logos or short profiles.</p>
+          </article>          <article class="audit-item" data-tone="accent" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <h3 class="audit-item-title">05. Layer-2 Modern Scam Policy Guardrail</h3>
+              </div>
+              <span class="audit-pill">Solves 2012–2014 EMSCAD OOV Drift</span>
+            </div>
+            <p class="audit-item-detail">Catches out-of-vocabulary modern scam patterns (upfront fees, crypto rails, Telegram/WhatsApp onboarding) absent from the 2012–2014 EMSCAD corpus without mutating Layer-1 ML probabilities.</p>
+          </article>          <article class="audit-item" data-tone="verified" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                <h3 class="audit-item-title">06. Reproducible Verified Delivery</h3>
+              </div>
+              <span class="audit-pill">5.27 MB · SHA-256 · v1.0.0</span>
+            </div>
+            <p class="audit-item-detail">Distributed as a compact, integrity-checked artifact fetched from GitHub Releases <code>v1.0.0</code> for deterministic CPU deployment on constrained hardware.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Project navigation">
+      <div class="container">
+        <div class="case-pager">
+          <a class="btn btn-secondary btn-sm" href="/projects/ai-telegram-bot/">
+            <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Previous: AI Telegram Bot</span>
+          </a>
+          <a class="btn btn-secondary btn-sm" href="/projects/ai-email-assistant/">
+            <span>Next: AI Email Assistant</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <dialog id="diagram-lightbox" class="lightbox-dialog" aria-label="2-Layer Hybrid Architecture Diagram fullscreen preview">
+      <div class="lightbox-header">
+        <span>2-Layer Hybrid Architecture Diagram (3030 x 1590)</span>
+        <button id="lightbox-close-btn" class="icon-btn" type="button" aria-label="Close diagram preview">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Close</span>
+        </button>
+      </div>
+      <div class="lightbox-hint">Scroll horizontally or vertically to inspect fine diagram labels on mobile screens. Press Esc to close.</div>
+      <div class="lightbox-body">
+        <img src="/assets/hybrid_architecture.png" alt="2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict." width="3030" height="1590" />
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
+          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+        </div>
+
+        <ul class="footer-links" aria-label="Footer contact and social links">
+          <li>
+            <a class="contact-pill" href="https://github.com/Sibghat-Ullah016" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-pill" href="https://www.linkedin.com/in/sibghat-ullah-2b9457405" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span>
+            </a>
+          </li>
+          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email via Gmail"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail / Email</span></button><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
+          <li>
+            <span class="contact-meta-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sargodha, Pakistan</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sibghat Ullah · Sargodha, Pakistan</span>
+        <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="contact-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span data-toast-message>Email address copied to clipboard</span>
+  </div>
+</body>
+</html>

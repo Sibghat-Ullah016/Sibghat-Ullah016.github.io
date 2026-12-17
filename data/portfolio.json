@@ -1,0 +1,470 @@
+{
+  "site": {
+    "baseUrl": "https://sibghat-ullah016.github.io",
+    "titleSuffix": "Sibghat Ullah",
+    "defaultOgImage": "/assets/og-card.png",
+    "themeColorDark": "#0B1120",
+    "themeColorLight": "#F8FAFC"
+  },
+  "profile": {
+    "name": "Sibghat Ullah",
+    "monogram": "SU",
+    "positioning": "Applied AI/ML & Python Systems Engineer",
+    "education": "BSIT Student, University of Sargodha",
+    "location": "Sargodha, Pakistan",
+    "timezone": "PKT (UTC+5)",
+    "availability": "Open to applied AI/ML engineering internships, Python backend/automation roles, and technical collaborations.",
+    "thesis": "Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware.",
+    "links": {
+      "github": "https://github.com/Sibghat-Ullah016",
+      "githubHandle": "Sibghat-Ullah016",
+      "linkedin": "https://www.linkedin.com/in/sibghat-ullah-2b9457405",
+      "liveDemo": "https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/",
+      "emailParts": {
+        "user": "sibi76646",
+        "domain": "gmail.com"
+      }
+    }
+  },
+  "homeSummaryMetrics": [
+    {
+      "value": "1 Live ML System",
+      "label": "Deployed on Streamlit Cloud"
+    },
+    {
+      "value": "3 Python Systems",
+      "label": "IMAP Daemon, PDF CLI & Async Bot"
+    },
+    {
+      "value": "6-Issue Audit Standard",
+      "label": "Leakage, Calibration & Drift Checks"
+    },
+    {
+      "value": "~121 ms CPU Budget",
+      "label": "5.27 MB SHA-256 Verified Artifact"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "fake-job-posting",
+      "featured": true,
+      "filterCategory": "ml-systems",
+      "filterLabel": "ML Systems",
+      "badge": "Flagship Case Study #01 · Deployed Production ML",
+      "category": "Applied ML · Hybrid Fraud Detection",
+      "title": "Fake Job Posting Detector",
+      "subtitle": "2-Layer Hybrid ML + Policy Guardrail System",
+      "shortSummary": "End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.",
+      "problem": "Public job boards suffer from heavily imbalanced fraudulent listings (under 5% positive class), and historical benchmark datasets like EMSCAD (2012–2014) fail silently on modern scams involving crypto rails, upfront fees, or encrypted chat onboarding. Standard academic solutions inflate scores through random-split company leakage and ship uncalibrated logits that break on consumer CPU hardware.",
+      "tradeoffs": "Instead of fine-tuning a heavy transformer (e.g., DeBERTa) that demands GPU memory and adds second-scale CPU latency, Layer 1 pairs unified TF-IDF n-grams + structured encoding with a compact PyTorch MLP (5.27 MB, ~121 ms CPU). Layer 2 runs deterministic 2024–2026 scam-policy rules completely independently—never mutating Layer 1's calibrated probability—so reviewers inspect both the statistical risk score and explicit policy evidence side-by-side.",
+      "liveDemoUrl": "https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/",
+      "repoUrl": "https://github.com/Sibghat-Ullah016/Fake-Job-Posting",
+      "releaseUrl": "https://github.com/Sibghat-Ullah016/Fake-Job-Posting/releases/tag/v1.0.0",
+      "releaseTag": "v1.0.0",
+      "tags": [
+        "PyTorch MLP",
+        "scikit-learn",
+        "StratifiedGroupKFold",
+        "Calibration",
+        "Streamlit",
+        "SHA-256"
+      ],
+      "cardMetrics": [
+        "0.9011 PR-AUC",
+        "84.10% Fraud F1",
+        "~121 ms CPU",
+        "5.27 MB Artifact"
+      ],
+      "diagramType": "image",
+      "diagram": {
+        "title": "2-Layer Hybrid Architecture Diagram",
+        "pngSrc": "/assets/hybrid_architecture.png",
+        "webp800": "/assets/hybrid_architecture-800.webp",
+        "webp1400": "/assets/hybrid_architecture-1400.webp",
+        "width": 3030,
+        "height": 1590,
+        "alt": "2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict.",
+        "caption": "Design Principle: Layer 2 never alters Layer 1 probability — both the ML risk score and triggered policy evidence are surfaced side-by-side."
+      },
+      "metrics": [
+        {
+          "label": "PR-AUC",
+          "value": "0.9011",
+          "detail": "Imbalanced fraud precision-recall"
+        },
+        {
+          "label": "Fraud F1",
+          "value": "84.10%",
+          "detail": "Up from 64.35% baseline (+19.75 pts)",
+          "highlight": true
+        },
+        {
+          "label": "ROC-AUC",
+          "value": "0.9853",
+          "detail": "Ranking discrimination"
+        },
+        {
+          "label": "CPU Latency",
+          "value": "~121 ms",
+          "detail": "Single-posting inference on CPU"
+        },
+        {
+          "label": "Artifact Size",
+          "value": "5.27 MB",
+          "detail": "SHA-256 verified · GitHub Releases v1.0.0"
+        }
+      ],
+      "auditIntro": "Headline random-split metrics hide distribution shift. Below is the exact 6-issue generalization, calibration, and robustness audit completed before shipping.",
+      "auditFindings": [
+        {
+          "id": "01",
+          "title": "Unseen-Company Decay (`StratifiedGroupKFold`)",
+          "metric": "0.6927 PR-AUC · 62.57% F1",
+          "tone": "caution",
+          "detail": "Grouping splits by company exposes realistic performance decay when evaluating postings from employers never seen during training—reported transparently instead of hidden behind random splits."
+        },
+        {
+          "id": "02",
+          "title": "Strict Nested Cross-Validation",
+          "metric": "83.81% Fraud F1",
+          "tone": "verified",
+          "detail": "Verified that preprocessing, TF-IDF fitting, feature scaling, and threshold tuning stay strictly inside inner folds with zero target or vocabulary leakage."
+        },
+        {
+          "id": "03",
+          "title": "Probability Calibration",
+          "metric": "Brier 0.0164 · ECE 0.0218",
+          "tone": "verified",
+          "detail": "Evaluated predicted fraud probabilities against empirical frequencies so risk thresholds reflect genuine posterior likelihoods rather than overconfident logits."
+        },
+        {
+          "id": "04",
+          "title": "Startup Shortcut Invariance",
+          "metric": "0 / 50 Flips",
+          "tone": "verified",
+          "detail": "Stress-tested against 50 legitimate early-stage startup postings to confirm the classifier does not lazily penalize missing company logos or short profiles."
+        },
+        {
+          "id": "05",
+          "title": "Layer-2 Modern Scam Policy Guardrail",
+          "metric": "Solves 2012–2014 EMSCAD OOV Drift",
+          "tone": "accent",
+          "detail": "Catches out-of-vocabulary modern scam patterns (upfront fees, crypto rails, Telegram/WhatsApp onboarding) absent from the 2012–2014 EMSCAD corpus without mutating Layer-1 ML probabilities."
+        },
+        {
+          "id": "06",
+          "title": "Reproducible Verified Delivery",
+          "metric": "5.27 MB · SHA-256 · v1.0.0",
+          "tone": "verified",
+          "detail": "Distributed as a compact, integrity-checked artifact fetched from GitHub Releases `v1.0.0` for deterministic CPU deployment on constrained hardware."
+        }
+      ]
+    },
+    {
+      "slug": "ai-email-assistant",
+      "featured": false,
+      "filterCategory": "automation-daemons",
+      "filterLabel": "Automation Daemons",
+      "badge": "Systems Case Study #02 · Autonomous Mail Daemon",
+      "category": "Autonomous Daemon · Reliability Engineering",
+      "title": "AI Email Assistant",
+      "subtitle": "Fail-Closed Python IMAP/SMTP Triage Daemon",
+      "shortSummary": "Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, `BODY.PEEK[]` non-destructive inspection, fail-closed Pydantic classification, persistent `Message-ID` deduplication, `120s` per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.",
+      "problem": "Naive LLM email auto-responders are notoriously dangerous in production: they trigger infinite auto-reply storms with out-of-office bots, mark unread emails as seen before crashing mid-pipeline, hallucinate commitments on legal/financial threads, and fall victim to prompt injection embedded inside untrusted sender bodies.",
+      "architectureSummary": "An event-polling Python daemon separating non-destructive mailbox reads (`BODY.PEEK[]`), protocol-level loop detection (`RFC-3834`), schema-validated LLM classification (Pydantic fail-closed), persistent `Message-ID` deduplication, `120s` per-recipient burst rate limiting, and guarded SMTP reply dispatch.",
+      "repoUrl": "https://github.com/Sibghat-Ullah016/Ai-email-assistant",
+      "tags": [
+        "Python",
+        "IMAP / SMTP",
+        "Pydantic",
+        "RFC-3834",
+        "Guardrails"
+      ],
+      "cardMetrics": [
+        "RFC-3834 Guard",
+        "BODY.PEEK[]",
+        "120s Cooldown",
+        "Fail-Closed"
+      ],
+      "diagramType": "svg-email",
+      "diagram": {
+        "title": "IMAP/SMTP Fail-Closed Triage Pipeline",
+        "caption": "Every untrusted message passes protocol loop checks, fail-closed schema validation, deduplication, and burst rate limits before SMTP dispatch is permitted."
+      },
+      "engineeringDecisions": [
+        {
+          "title": "RFC-3834 Auto-Reply Loop Prevention",
+          "detail": "Inspects standard auto-submission headers (`Auto-Submitted`, mailing-list headers, and automated mailer signatures) before drafting replies to prevent infinite bot-to-bot bounce loops."
+        },
+        {
+          "title": "Non-Destructive Mailbox Inspection (`BODY.PEEK[]`)",
+          "detail": "Fetches raw payloads via `BODY.PEEK[]` so unread (`\\Seen`) flags remain untouched if parsing, LLM inference, or network transport fails mid-flight."
+        },
+        {
+          "title": "Fail-Closed Pydantic Classification",
+          "detail": "Validates every triage response against strict Pydantic models; malformed JSON, missing fields, or low-confidence classifications halt automated sending instead of falling through."
+        },
+        {
+          "title": "Persistent `Message-ID` Deduplication & `120s` Burst Cooldown",
+          "detail": "Persists processed `Message-ID` identifiers across restarts and enforces a `120s` per-recipient burst cooldown to guarantee idempotent, bounded outbound traffic."
+        },
+        {
+          "title": "Financial & Legal Prompt-Injection Guardrails",
+          "detail": "Flags and blocks automated responses on sensitive financial, billing, or legal directives while isolating untrusted email bodies from system instructions."
+        }
+      ],
+      "threatControls": [
+        {
+          "threat": "Auto-Responder Bounce Storm",
+          "control": "`RFC-3834` header inspection drops auto-generated and list traffic before inference."
+        },
+        {
+          "threat": "Silent Data Loss on Crash",
+          "control": "`BODY.PEEK[]` keeps `\\Seen` state intact until full processing succeeds."
+        },
+        {
+          "threat": "Duplicate Replies After Restart",
+          "control": "Persistent `Message-ID` store + `120s` per-recipient burst cooldown."
+        },
+        {
+          "threat": "Prompt Injection / Legal Liability",
+          "control": "Fail-closed Pydantic gating + explicit financial/legal escalation policy."
+        }
+      ]
+    },
+    {
+      "slug": "docudigest",
+      "featured": false,
+      "filterCategory": "pipelines-edge",
+      "filterLabel": "Pipelines & Edge",
+      "badge": "Systems Case Study #03 · Document Pipeline CLI",
+      "category": "Document Pipeline · Structured CLI",
+      "title": "DocuDigest",
+      "subtitle": "Layout-Aware PDF Ingestion & Adaptive Summarization CLI",
+      "shortSummary": "Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON.",
+      "problem": "Standard PDF-to-LLM scripts dump flat, scrambled text across multi-column pages and break abruptly at context limits—dropping cross-page details and producing inconsistent free-form prose that cannot feed downstream automation.",
+      "architectureSummary": "A decoupled Python CLI pipeline separating PDF ingestion, layout-aware text extraction, overlapping sliding-window chunking, adaptive Gemini synthesis, and deterministic dual-format export (Markdown + JSON).",
+      "repoUrl": "https://github.com/Sibghat-Ullah016/DocuDigest",
+      "tags": [
+        "Python",
+        "PDF Parsing",
+        "Sliding Window",
+        "Gemini API",
+        "CLI"
+      ],
+      "cardMetrics": [
+        "Layout-Aware",
+        "Sliding Window",
+        "Markdown + JSON"
+      ],
+      "diagramType": "svg-docudigest",
+      "diagram": {
+        "title": "Modular PDF Ingestion & Synthesis Pipeline",
+        "caption": "Each pipeline stage has clean input/output contracts so extraction, chunk sizing, and export schemas evolve independently."
+      },
+      "engineeringDecisions": [
+        {
+          "title": "Layout-Aware PDF Extraction",
+          "detail": "Preserves reading order and structural section boundaries across documents instead of flattening raw PDF text objects out of sequence."
+        },
+        {
+          "title": "Sliding-Window Chunking",
+          "detail": "Partitions long PDFs into bounded overlapping windows so semantic continuity across page and paragraph boundaries survives model context limits."
+        },
+        {
+          "title": "Adaptive Gemini Summarization",
+          "detail": "Routes concise documents through a direct synthesis pass while scaling cleanly to multi-window aggregation for lengthy technical PDFs."
+        },
+        {
+          "title": "Deterministic Dual Export (Markdown & JSON)",
+          "detail": "Produces clean human-readable Markdown alongside structured JSON records ready for indexing, auditing, or downstream scripts."
+        }
+      ],
+      "sampleOutput": "{\n  \"source\": \"technical_report.pdf\",\n  \"chunks_processed\": 8,\n  \"summary\": {\n    \"executive_overview\": \"Structured synthesis generated via sliding-window pass.\",\n    \"key_findings\": [\n      \"Preserves reading order across multi-section pages\",\n      \"Exports matching Markdown and machine-readable JSON\"\n    ]\n  }\n}"
+    },
+    {
+      "slug": "ai-telegram-bot",
+      "featured": false,
+      "filterCategory": "pipelines-edge",
+      "filterLabel": "Pipelines & Edge",
+      "badge": "Systems Case Study #04 · Async Bot & Edge Relay",
+      "category": "Async Bot · Edge Proxy Bridge",
+      "title": "AI Telegram Bot",
+      "subtitle": "Async Gemini Assistant with Cloudflare Worker DPI Relay",
+      "shortSummary": "Asynchronous Gemini Telegram assistant with per-user sliding-window memory, 5 commands (`/start`, `/help`, `/status`, `/clear`, `/stop`) with `ADMIN_USER_ID` access control, and a Cloudflare Worker reverse-proxy bridge for DPI bypass.",
+      "problem": "Deploying personal AI assistants on Telegram faces three practical production hurdles: unbounded chat histories exhaust token budgets, unguarded lifecycle commands expose bots to abuse, and regional Deep Packet Inspection (DPI) drops direct connections to Telegram Bot API endpoints.",
+      "architectureSummary": "An `asyncio`-based Python Telegram bot maintaining isolated per-user sliding-window conversation buffers, enforcing `ADMIN_USER_ID` RBAC on privileged operational commands, and relaying Telegram API traffic through a lightweight Cloudflare Worker reverse-proxy bridge.",
+      "repoUrl": "https://github.com/Sibghat-Ullah016/Ai-telegram-bot",
+      "tags": [
+        "Python asyncio",
+        "Telegram",
+        "Gemini API",
+        "Cloudflare Workers",
+        "RBAC"
+      ],
+      "cardMetrics": [
+        "5 Commands",
+        "ADMIN_USER_ID RBAC",
+        "CF Worker Relay"
+      ],
+      "diagramType": "svg-telegram",
+      "diagram": {
+        "title": "Edge DPI-Bypass Relay & Async Bot Flow",
+        "caption": "Cloudflare Worker handles edge API relay while the async Python bot enforces per-user memory isolation and admin command authorization."
+      },
+      "engineeringDecisions": [
+        {
+          "title": "Per-User Sliding-Window Memory",
+          "detail": "Scopes conversational context strictly per chat ID with a bounded sliding window so concurrent users stay isolated and token consumption stays predictable."
+        },
+        {
+          "title": "5 Operational Commands with `ADMIN_USER_ID` RBAC",
+          "detail": "Implements `/start`, `/help`, `/status`, `/clear`, and `/stop`, verifying `ADMIN_USER_ID` before executing privileged runtime controls."
+        },
+        {
+          "title": "Cloudflare Worker Reverse-Proxy Bridge",
+          "detail": "Relays Telegram Bot API traffic across a lightweight Cloudflare Worker edge endpoint to maintain dependable uptime in DPI-restricted network environments."
+        }
+      ],
+      "commands": [
+        {
+          "cmd": "/start",
+          "scope": "Public",
+          "desc": "Initializes user session and introduces assistant capabilities."
+        },
+        {
+          "cmd": "/help",
+          "scope": "Public",
+          "desc": "Lists available commands and interaction guidelines."
+        },
+        {
+          "cmd": "/status",
+          "scope": "Operational",
+          "desc": "Reports live bot health and session window state."
+        },
+        {
+          "cmd": "/clear",
+          "scope": "Per-User",
+          "desc": "Resets the caller's isolated sliding-window conversation memory."
+        },
+        {
+          "cmd": "/stop",
+          "scope": "Admin (`ADMIN_USER_ID`)",
+          "desc": "Restricted graceful shutdown / operational control gated strictly to the configured admin ID."
+        }
+      ]
+    }
+  ],
+  "stackGroups": [
+    {
+      "icon": "cpu",
+      "title": "ML & Deep Learning",
+      "subtitle": "Leakage-free modeling & calibration",
+      "items": [
+        "PyTorch MLP & hybrid neural + deterministic guardrail architectures",
+        "scikit-learn pipelines, unified TF-IDF & structured feature engineering",
+        "`StratifiedGroupKFold` & strict nested cross-validation",
+        "Probability calibration audits (`Brier` score, `ECE`)",
+        "Out-of-vocabulary drift & shortcut invariance stress-testing"
+      ]
+    },
+    {
+      "icon": "terminal",
+      "title": "Systems & Deployment",
+      "subtitle": "Lightweight Python services & edge relays",
+      "items": [
+        "Python 3, `asyncio`, modular CLI pipelines & polling daemons",
+        "IMAP/SMTP protocol handling (`BODY.PEEK[]`) & Pydantic fail-closed schemas",
+        "Google Gemini API & deterministic Markdown/JSON exporters",
+        "Streamlit Cloud, GitHub Pages & Cloudflare Workers reverse proxies",
+        "SHA-256 verified artifact distribution via GitHub Releases"
+      ]
+    },
+    {
+      "icon": "shield",
+      "title": "Reliability & Audits",
+      "subtitle": "Surviving messy production edge cases",
+      "items": [
+        "Honest failure-mode reporting over inflated random-split metrics",
+        "`RFC-3834` auto-reply loop prevention & persistent `Message-ID` deduplication",
+        "`120s` per-recipient cooldowns, `ADMIN_USER_ID` RBAC & prompt-injection guardrails",
+        "Constrained consumer CPU latency & footprint budgeting (`~121 ms`, `5.27 MB`)",
+        "Zero-bloat, reproducible packaging and strict security/PII hygiene"
+      ]
+    }
+  ],
+  "upcoming": [
+    {
+      "name": "LeakGuard",
+      "status": "In Design / Coming Next",
+      "description": "Silent Price-Hike & Bill Anomaly Auditor — recurring invoice drift detection designed to surface stealth subscription hikes and billing anomalies."
+    },
+    {
+      "name": "ScopePrice",
+      "status": "In Design / Coming Next",
+      "description": "Risk-Adjusted Quote Engine — structured scope-decomposition and uncertainty pricing system for technical freelance and agency proposals."
+    }
+  ],
+  "aboutPhilosophy": [
+    {
+      "title": "Audit First, Celebrate Second",
+      "detail": "Random train/test splits hide employer leakage, temporal drift, and shortcut reliance. Every model I ship is audited for group-split decay, probability calibration, and slice invariance before its headline score is published."
+    },
+    {
+      "title": "Engineered for Constrained Consumer Hardware",
+      "detail": "Production reliability should not require a cloud GPU cluster for every problem. Designing compact CPU-friendly artifacts (`5.27 MB`, `~121 ms`) and zero-bloat static frontends forces disciplined architecture."
+    },
+    {
+      "title": "Fail-Closed Automation",
+      "detail": "Autonomous scripts interacting with real inboxes or chat users must assume malformed inputs, duplicate deliveries, and prompt injection—failing closed via strict schemas, idempotent state, and explicit rate limits."
+    }
+  ],
+  "about": {
+    "bioParagraphs": [
+      "I am a BSIT student at the University of Sargodha focused on Applied AI/ML and Python systems engineering. Early on, I noticed how easily standard machine-learning tutorials hide employer leakage, uncalibrated logits, and fragile API wrappers behind flattering random-split accuracy scores.",
+      "My engineering work shifted toward building systems that survive real production messiness: leakage-free validation pipelines (StratifiedGroupKFold, nested CV), hybrid deterministic policy guardrails for out-of-vocabulary drift, and fail-closed Python daemons engineered to run reliably on constrained 8 GB RAM CPU hardware."
+    ],
+    "processSteps": [
+      {
+        "step": "01",
+        "icon": "shield",
+        "title": "Forensic Audit First",
+        "detail": "Catching company-level data leakage, OOV temporal drift, calibration error, and shortcut bias before trusting any headline metric."
+      },
+      {
+        "step": "02",
+        "icon": "layers",
+        "title": "Hybrid Deterministic Safety",
+        "detail": "Pairing statistical ML models and LLMs with strict Pydantic schema validation, RFC-3834 protocol checks, and independent rule guardrails."
+      },
+      {
+        "step": "03",
+        "icon": "cpu",
+        "title": "Constrained-Hardware Efficiency",
+        "detail": "Designing compact CPU-ready artifacts (5.27 MB, ~121 ms latency) and lightweight async services that run cleanly on 8 GB RAM laptops."
+      },
+      {
+        "step": "04",
+        "icon": "check-circle",
+        "title": "Reproducible Shipping",
+        "detail": "Pinned dependencies, SHA-256 verified release artifacts (\u000b1.0.0), strict Git/PII hygiene, automated verification, and live inspectable demos."
+      }
+    ],
+    "timeline": [
+      {
+        "period": "2024 – 2028",
+        "badge": "Education",
+        "title": "BS in Information Technology",
+        "org": "University of Sargodha · Sargodha, Pakistan",
+        "detail": "Core foundations in software systems, data structures, networking, and applied machine learning—paired with independent production engineering projects."
+      },
+      {
+        "period": "Active Track",
+        "badge": "Current Build Focus",
+        "title": "Economic-Driven AI & ML Auditing Systems",
+        "org": "Open-Source Systems Portfolio",
+        "detail": "Architecting LeakGuard (Silent Price-Hike & Bill Anomaly Auditor), ScopePrice (Risk-Adjusted Quote Engine), and reproducible ML generalization auditing tools."
+      }
+    ]
+  }
+}

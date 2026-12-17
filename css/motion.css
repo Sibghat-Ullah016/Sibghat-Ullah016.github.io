@@ -1,0 +1,687 @@
+/* ==========================================================================
+   Motion, Ambient Background, Portrait Hero, About Enhancements & Interactions
+   GPU-only (transform, opacity, subtle glow). 100% fail-safe without JS.
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --grid-dot: rgba(148, 163, 184, 0.16);
+  --aurora-1: rgba(56, 189, 248, 0.11);
+  --aurora-2: rgba(99, 102, 241, 0.09);
+  --aurora-3: rgba(16, 185, 129, 0.07);
+  --spotlight-color: rgba(56, 189, 248, 0.12);
+  --portrait-ring: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.65),
+    rgba(16, 185, 129, 0.48),
+    rgba(99, 102, 241, 0.55)
+  );
+}
+
+[data-theme="light"] {
+  --grid-dot: rgba(15, 23, 42, 0.085);
+  --aurora-1: rgba(2, 132, 199, 0.065);
+  --aurora-2: rgba(99, 102, 241, 0.045);
+  --aurora-3: rgba(5, 150, 105, 0.045);
+  --spotlight-color: rgba(2, 132, 199, 0.08);
+  --portrait-ring: linear-gradient(
+    135deg,
+    rgba(2, 132, 199, 0.55),
+    rgba(5, 150, 105, 0.42),
+    rgba(99, 102, 241, 0.45)
+  );
+}
+
+/* --------------------------------------------------------------------------
+   1. Cross-Document View Transitions + Lightweight Main Entrance
+   -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+@keyframes vt-fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: 180ms cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 220ms var(--ease-out-expo) both vt-fade-in;
+}
+
+@keyframes main-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main {
+  animation: main-enter 280ms var(--ease-out-expo) both;
+}
+
+/* --------------------------------------------------------------------------
+   2. Fixed Subtle Architectural Grid + Ambient Aurora Background
+   -------------------------------------------------------------------------- */
+.bg-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 68% at 50% 24%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 68% at 50% 24%,
+    #000 18%,
+    rgba(0, 0, 0, 0.45) 58%,
+    transparent 100%
+  );
+}
+
+.bg-aurora {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(circle 480px at 18% 18%, var(--aurora-1), transparent 70%),
+    radial-gradient(circle 520px at 82% 24%, var(--aurora-2), transparent 72%),
+    radial-gradient(circle 460px at 52% 76%, var(--aurora-3), transparent 72%);
+  will-change: transform;
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.01);
+  }
+}
+
+/* Pulsing Status Dot */
+@keyframes status-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.72;
+  }
+}
+
+.status-dot {
+  animation: status-pulse 2.4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   3. Editorial 2-Column Hero & Portrait Identity Anchor
+   -------------------------------------------------------------------------- */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-title {
+  min-height: 1.15em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  font-weight: 400;
+  animation: cursor-blink 0.85s step-end infinite;
+}
+
+.typing-cursor.is-settled {
+  animation: cursor-settle 1.8s ease-out forwards;
+}
+
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-settle {
+  0%,
+  55% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.hero-role-accent {
+  display: inline-block;
+  padding: 0.14rem 0.55rem;
+  margin-left: 0.15rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-code);
+  color: var(--accent);
+}
+
+.hero-sublink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 160ms ease;
+}
+
+.hero-sublink:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Portrait Stage & Squircle Frame */
+.portrait-stage {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  margin: 0 auto;
+}
+
+.portrait-ring {
+  position: relative;
+  padding: 3px;
+  border-radius: 26px;
+  background: var(--portrait-ring);
+  box-shadow: var(--shadow-card), 0 0 42px rgba(56, 189, 248, 0.12);
+  transition: transform 280ms var(--ease-out-expo), box-shadow 280ms var(--ease-out-expo);
+}
+
+.portrait-ring:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover), 0 0 54px rgba(56, 189, 248, 0.18);
+}
+
+.portrait-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 23px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+
+.portrait-frame picture,
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.portrait-monogram {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 30% 20%, var(--accent-soft), var(--bg-subtle));
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* Restrained Floating Engineering Badges */
+.portrait-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.float-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.78rem;
+  border-radius: 999px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.float-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  flex-shrink: 0;
+}
+
+.float-badge-dot.is-sky {
+  background: var(--accent);
+}
+
+@keyframes badge-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. About Page — Split Intro, 4-Card Process Grid & Timeline
+   -------------------------------------------------------------------------- */
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-portrait {
+  max-width: 260px;
+}
+
+.about-bio p {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  max-width: 66ch;
+}
+
+.process-card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem;
+  box-shadow: var(--shadow-card);
+}
+
+.process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.process-step {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-code);
+}
+
+.timeline-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow-card);
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 7px);
+  top: 1.55rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.timeline-org {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--emerald);
+  margin: 0.25rem 0 0.65rem;
+}
+
+/* Interactive Stack Items on /about/ */
+.stack-list li {
+  padding: 0.3rem 0.45rem;
+  margin-left: -0.45rem;
+  border-radius: var(--radius-sm);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out-expo);
+}
+
+.stack-list li:hover {
+  background: var(--bg-subtle);
+  color: var(--text);
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   5. Progressive Scroll Reveal (Fail-Safe: Visible Without JS)
+   -------------------------------------------------------------------------- */
+html.js-motion [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   6. Premium Card Spotlight, Button Micro-Interactions & Nav Glide
+   -------------------------------------------------------------------------- */
+.card,
+.project-card,
+.spotlight-card,
+.metric-box,
+.contact-card,
+.stack-card,
+.process-card,
+.signal-item,
+.timeline-item {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 240ms var(--ease-out-expo),
+    border-color 200ms ease,
+    box-shadow 240ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover,
+  .project-card:hover,
+  .spotlight-card:hover,
+  .metric-box:hover,
+  .contact-card:hover,
+  .stack-card:hover,
+  .process-card:hover,
+  .signal-item:hover,
+  .timeline-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .card::before,
+  .project-card::before,
+  .spotlight-card::before,
+  .metric-box::before,
+  .contact-card::before,
+  .stack-card::before,
+  .process-card::before,
+  .signal-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spotlight-color),
+      transparent 65%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  .card:hover::before,
+  .project-card:hover::before,
+  .spotlight-card:hover::before,
+  .metric-box:hover::before,
+  .contact-card:hover::before,
+  .stack-card:hover::before,
+  .process-card:hover::before,
+  .signal-item:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Tactile Button Lift, Active Press & Directional Icon Nudges */
+.btn {
+  transition:
+    transform 180ms var(--ease-out-expo),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(56, 189, 248, 0.2);
+}
+
+.btn-primary:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 22px rgba(56, 189, 248, 0.28);
+}
+
+.btn .icon,
+.inline-link .icon,
+.breadcrumb .icon,
+.hero-sublink .icon {
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.btn:hover .icon-arrow-right,
+.inline-link:hover .icon-arrow-right,
+.hero-sublink:hover .icon-arrow-right {
+  transform: translateX(4px);
+}
+
+.btn:hover .icon-arrow-left,
+.breadcrumb:hover .icon-arrow-left {
+  transform: translateX(-4px);
+}
+
+.btn:hover .icon-external,
+.inline-link:hover .icon-external,
+.hero-sublink:hover .icon-external {
+  transform: translate(2px, -2px);
+}
+
+/* Navbar Animated Underline Glide */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.22rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   7. Desktop Breakpoints for 2-Column Hero, Floating Badges & About Split
+   -------------------------------------------------------------------------- */
+@media (min-width: 840px) {
+  .about-split {
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+
+  .about-portrait {
+    margin: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(290px, 360px);
+    gap: 3.25rem;
+  }
+
+  .portrait-stage {
+    max-width: 340px;
+    margin: 0 0 0 auto;
+    padding-bottom: 1.25rem;
+  }
+
+  .portrait-badges {
+    margin-top: 0;
+  }
+
+  .float-badge-top {
+    position: absolute;
+    top: -12px;
+    right: -14px;
+    animation: badge-float 6.5s ease-in-out infinite;
+  }
+
+  .float-badge-bottom {
+    position: absolute;
+    bottom: 6px;
+    left: -24px;
+    animation: badge-float 7.4s ease-in-out 0.9s infinite;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Reduced Motion Guarantee
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  main,
+  .bg-aurora,
+  .status-dot,
+  .typing-cursor,
+  .float-badge-top,
+  .float-badge-bottom {
+    animation: none !important;
+  }
+
+  .typing-cursor {
+    display: none;
+  }
+
+  html.js-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card:hover,
+  .project-card:hover,
+  .spotlight-card:hover,
+  .metric-box:hover,
+  .contact-card:hover,
+  .stack-card:hover,
+  .process-card:hover,
+  .signal-item:hover,
+  .timeline-item:hover,
+  .btn:hover,
+  .btn:active,
+  .portrait-ring:hover {
+    transform: none !important;
+  }
+}

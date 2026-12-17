@@ -4,71 +4,79 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer</title>
-  <meta
-    name="description"
-    content="Portfolio of Sibghat Ullah — Applied AI/ML & Python Systems Engineer building, auditing, and deploying leakage-free ML and automation systems on constrained consumer hardware."
-  />
+  <meta name="description" content="Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware." />
   <meta name="author" content="Sibghat Ullah" />
   <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://sibghat-ullah016.github.io/" />
 
   <!-- OpenGraph Metadata -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sibghat-ullah016.github.io/" />
   <meta property="og:title" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer" />
-  <meta
-    property="og:description"
-    content="Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware."
-  />
-  <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/hybrid_architecture.png" />
+  <meta property="og:description" content="Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware." />
+  <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer" />
-  <meta
-    name="twitter:description"
-    content="Leakage-free ML and Python automation systems audited for unseen-company generalization, calibration, and real-world edge cases."
-  />
-  <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/hybrid_architecture.png" />
+  <meta name="twitter:description" content="Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware." />
+  <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
 
-  <!-- Inline SVG Favicon (Zero external requests) -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E"
-  />
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E" />
 
-  <!-- Prevent theme flash before stylesheet paints -->
+  <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+
+  <!-- Prevent dark/light theme flash before paint -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("su-theme");
         if (saved === "light" || saved === "dark") {
           document.documentElement.setAttribute("data-theme", saved);
+          if (saved === "light") {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#F8FAFC");
+          }
         }
       } catch (_e) {}
     })();
   </script>
 
-  <link rel="stylesheet" href="css/styles.css" />
-  <script defer src="data/projects.js"></script>
-  <script defer src="js/main.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
+  <script defer src="/js/theme.js"></script>
+  <script defer src="/js/nav.js"></script>
+  <script defer src="/js/contact.js"></script>
+  <script defer src="/js/motion.js"></script>
 </head>
 <body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-aurora"></div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="Sibghat Ullah — Home">
+      <a class="brand" href="/" aria-label="Sibghat Ullah — Home">
         <span class="brand-badge" aria-hidden="true">SU</span>
         <span>Sibghat Ullah</span>
       </a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#audit">Flagship Audit</a></li>
-          <li><a href="#stack">Stack</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
 
@@ -80,10 +88,8 @@
           aria-pressed="false"
           aria-label="Switch to light theme"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span data-theme-label>Light</span>
         </button>
 
@@ -93,244 +99,279 @@
           type="button"
           aria-expanded="false"
           aria-controls="mobile-menu-panel"
-          aria-label="Toggle navigation menu"
+          aria-label="Open navigation menu"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
     </div>
 
     <div id="mobile-menu-panel" class="mobile-menu-panel">
       <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#audit">Flagship Audit</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
       </ul>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero -->
-    <section id="top" class="hero">
+    <section class="hero">
       <div class="container">
-        <div class="hero-meta">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Sargodha, Pakistan · BSIT Student, University of Sargodha</span>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Open to AI/ML &amp; Python Systems Roles · Sargodha, Pakistan</span>
+            </div>
+
+            <h1 class="hero-title" data-type-once>Sibghat Ullah</h1>
+            <p class="hero-role">
+              Applied AI/ML <span class="hero-role-accent">&amp; Python Systems Engineer</span>
+            </p>
+            <p class="hero-thesis">
+              Building, auditing, and deploying leakage-free ML and automation systems engineered to survive real-world edge cases on constrained consumer hardware.
+            </p>
+
+            <div class="cta-row" style="align-items:center;">
+              <a class="btn btn-primary" href="/projects/fake-job-posting/">
+                <span>Explore Flagship Case Study</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>View Live ML Demo</span>
+              </a>
+              <a class="hero-sublink" href="https://github.com/Sibghat-Ullah016" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span><svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="portrait-stage">
+            <div class="portrait-ring">
+            <div class="portrait-frame">
+              <picture>
+                <source type="image/webp" srcset="/assets/profile-400.webp 400w, /assets/profile-800.webp 768w" sizes="(max-width: 899px) 300px, 360px" />
+                <img
+                  src="/assets/profile.png"
+                  alt="Portrait of Sibghat Ullah, Applied AI/ML &amp; Python Systems Engineer"
+                  width="768"
+                  height="1364"
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          </div>
+            <div class="portrait-badges" aria-label="Verified flagship highlights">
+              <span class="float-badge float-badge-top">
+                <span class="float-badge-dot is-sky" aria-hidden="true"></span>
+                <span>~121 ms CPU Inference</span>
+              </span>
+              <span class="float-badge float-badge-bottom">
+                <span class="float-badge-dot" aria-hidden="true"></span>
+                <span>0.9011 PR-AUC · Live ML</span>
+              </span>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-title">Sibghat Ullah</h1>
-        <p class="hero-role">Applied AI/ML &amp; Python Systems Engineer</p>
-        <p class="hero-thesis">
-          Building, auditing, and deploying leakage-free ML and automation systems engineered
-          to survive real-world edge cases on constrained consumer hardware.
-        </p>
-
-        <div class="cta-row">
-          <a
-            class="btn btn-primary"
-            href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Live ML Demo
-          </a>
-          <a class="btn btn-secondary" href="#flagship">
-            Explore Case Studies
-          </a>
-        </div>
-
-        <div class="hero-signal-strip" aria-label="Flagship verified highlights">
-          <div class="signal-item">
-            <span class="signal-value">0.9011</span>
-            <span class="signal-label">Flagship PR-AUC</span>
+        <div class="signal-strip">
+          <div class="grid-4" data-reveal-group aria-label="Cross-portfolio engineering summary">
+          <div class="signal-item" data-reveal>
+            <span class="signal-value">1 Live ML System</span>
+            <span class="signal-label">Deployed on Streamlit Cloud</span>
           </div>
-          <div class="signal-item">
-            <span class="signal-value">84.10%</span>
-            <span class="signal-label">Fraud F1 (vs 64.35% base)</span>
+          <div class="signal-item" data-reveal>
+            <span class="signal-value">3 Python Systems</span>
+            <span class="signal-label">IMAP Daemon, PDF CLI &amp; Async Bot</span>
           </div>
-          <div class="signal-item">
-            <span class="signal-value">~121 ms</span>
-            <span class="signal-label">CPU Inference Latency</span>
+          <div class="signal-item" data-reveal>
+            <span class="signal-value">6-Issue Audit Standard</span>
+            <span class="signal-label">Leakage, Calibration &amp; Drift Checks</span>
           </div>
-          <div class="signal-item">
-            <span class="signal-value">5.27 MB</span>
-            <span class="signal-label">SHA-256 Verified Artifact</span>
+          <div class="signal-item" data-reveal>
+            <span class="signal-value">~121 ms CPU Budget</span>
+            <span class="signal-label">5.27 MB SHA-256 Verified Artifact</span>
+          </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Flagship Case Study #1 -->
-    <section id="flagship" class="section" aria-labelledby="flagship-section-heading">
+    <section class="section" aria-labelledby="spotlight-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">01 // Featured Production Case Study</span>
-          <h2 id="flagship-section-heading" class="section-title">
-            Flagship ML System &amp; Failure Audit
-          </h2>
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">01 // Flagship Production System</span>
+          <h2 id="spotlight-heading" class="section-title">Featured ML Case Study &amp; Audit</h2>
           <p class="section-desc">
-            Production architecture, verified metrics, and an unfiltered breakdown of unseen-company
-            generalization decay, calibration, and out-of-vocabulary drift mitigation.
+            A 2-layer fraud detection pipeline audited for unseen-company decay (<code>62.57%</code> F1 under <code>StratifiedGroupKFold</code>), calibration, and 2012–2014 EMSCAD OOV drift.
           </p>
         </div>
 
-        <div id="flagship-mount"></div>
-        <noscript>
-          <p class="section-desc">
-            Enable JavaScript to load interactive project specifications, or view the flagship repository directly on
-            <a href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting">GitHub</a>.
-          </p>
-        </noscript>
+        <article class="spotlight-card" data-reveal>
+          <div class="spotlight-header">
+            <div>
+              <span class="eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
+              <h3 class="project-title" style="font-size:1.55rem;">Fake Job Posting Detector</h3>
+              <p class="project-subtitle">2-Layer Hybrid ML + Policy Guardrail System</p>
+              <p class="project-summary" style="max-width:66ch;">End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.</p>
+              <ul class="metric-pills" aria-label="Flagship verified metrics"><li>0.9011 PR-AUC</li><li>84.10% Fraud F1</li><li>~121 ms CPU</li><li>5.27 MB Artifact</li></ul>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-sm" href="/projects/fake-job-posting/">
+                <span>Read Full Audit</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Live Demo</span>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub (v1.0.0)</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Systems & AI Engineering Projects -->
-    <section id="work" class="section" aria-labelledby="work-section-heading">
+    <section class="section" aria-labelledby="systems-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">02 // Systems &amp; AI Engineering</span>
-          <h2 id="work-section-heading" class="section-title">
-            Production Automation &amp; Pipeline Systems
-          </h2>
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">02 // Production Automation &amp; Pipelines</span>
+          <h2 id="systems-heading" class="section-title">Systems &amp; AI Engineering</h2>
           <p class="section-desc">
-            Inspect each repository's architectural tradeoffs, failure-mode guardrails, and operational
-            controls via the expandable technical specs drawer.
+            Each system has its own shareable case-study route with architecture flow diagrams, guardrails, and engineering tradeoffs.
           </p>
         </div>
 
-        <div id="systems-mount" class="projects-grid"></div>
+        <div class="grid-3" data-reveal-group>
+
+        <article class="project-card" data-reveal>
+          <div>
+            <div class="project-category">Autonomous Daemon · Reliability Engineering</div>
+            <h3 class="project-title">AI Email Assistant</h3>
+            <p class="project-summary">Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, <code>BODY.PEEK[]</code> non-destructive inspection, fail-closed Pydantic classification, persistent <code>Message-ID</code> deduplication, <code>120s</code> per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.</p>
+            <ul class="metric-pills" aria-label="Verified highlights"><li>RFC-3834 Guard</li><li>BODY.PEEK[]</li><li>120s Cooldown</li><li>Fail-Closed</li></ul>
+            <ul class="tag-list" aria-label="Technologies"><li>Python</li><li>IMAP / SMTP</li><li>Pydantic</li><li>RFC-3834</li><li>Guardrails</li></ul>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-secondary btn-sm" href="/projects/ai-email-assistant/">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Read Case Study</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              
+              <a class="inline-link" href="https://github.com/Sibghat-Ullah016/Ai-email-assistant" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <div>
+            <div class="project-category">Document Pipeline · Structured CLI</div>
+            <h3 class="project-title">DocuDigest</h3>
+            <p class="project-summary">Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON.</p>
+            <ul class="metric-pills" aria-label="Verified highlights"><li>Layout-Aware</li><li>Sliding Window</li><li>Markdown + JSON</li></ul>
+            <ul class="tag-list" aria-label="Technologies"><li>Python</li><li>PDF Parsing</li><li>Sliding Window</li><li>Gemini API</li><li>CLI</li></ul>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-secondary btn-sm" href="/projects/docudigest/">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Read Case Study</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              
+              <a class="inline-link" href="https://github.com/Sibghat-Ullah016/DocuDigest" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-reveal>
+          <div>
+            <div class="project-category">Async Bot · Edge Proxy Bridge</div>
+            <h3 class="project-title">AI Telegram Bot</h3>
+            <p class="project-summary">Asynchronous Gemini Telegram assistant with per-user sliding-window memory, 5 commands (<code>/start</code>, <code>/help</code>, <code>/status</code>, <code>/clear</code>, <code>/stop</code>) with <code>ADMIN_USER_ID</code> access control, and a Cloudflare Worker reverse-proxy bridge for DPI bypass.</p>
+            <ul class="metric-pills" aria-label="Verified highlights"><li>5 Commands</li><li>ADMIN_USER_ID RBAC</li><li>CF Worker Relay</li></ul>
+            <ul class="tag-list" aria-label="Technologies"><li>Python asyncio</li><li>Telegram</li><li>Gemini API</li><li>Cloudflare Workers</li><li>RBAC</li></ul>
+          </div>
+          <div class="card-footer">
+            <a class="btn btn-secondary btn-sm" href="/projects/ai-telegram-bot/">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>Read Case Study</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <div style="display:flex;gap:0.75rem;align-items:center;">
+              
+              <a class="inline-link" href="https://github.com/Sibghat-Ullah016/Ai-telegram-bot" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        </div>
       </div>
     </section>
 
-    <!-- Stack & Engineering Principles -->
-    <section id="stack" class="section" aria-labelledby="stack-section-heading">
+    <section class="section-tight" aria-labelledby="home-cta-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">03 // Capabilities &amp; Principles</span>
-          <h2 id="stack-section-heading" class="section-title">
-            Stack &amp; Engineering Standards
-          </h2>
-          <p class="section-desc">
-            Grouped by systems discipline — focused on verifiable engineering practices rather than
-            arbitrary self-rated skill percentages.
-          </p>
+        <div class="card" data-reveal style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;">
+          <div>
+            <span class="eyebrow">03 // Next Step</span>
+            <h2 id="home-cta-heading" class="section-title" style="font-size:1.45rem;">Hiring for Applied AI/ML or Python Systems?</h2>
+            <p class="section-desc">Open to applied AI/ML engineering internships, Python backend/automation roles, and technical collaborations.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/contact/">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact Hub</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="/about/">
+              <span>Engineering Standards</span>
+            </a>
+          </div>
         </div>
-
-        <div id="stack-mount" class="stack-grid"></div>
-      </div>
-    </section>
-
-    <!-- Currently Engineering (In Progress Strip) -->
-    <section id="upcoming" class="section" aria-labelledby="upcoming-section-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">04 // Currently Engineering</span>
-          <h2 id="upcoming-section-heading" class="section-title">
-            Upcoming Economic-Driven AI Systems
-          </h2>
-          <p class="section-desc">
-            Active architecture designs in progress — repositories will be linked once benchmarked
-            and audited.
-          </p>
-        </div>
-
-        <div id="upcoming-mount" class="upcoming-strip"></div>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <span class="eyebrow">05 // Contact</span>
-        <h2 class="footer-heading">Let's Talk Engineering</h2>
-        <p class="footer-note">
-          Open to applied AI/ML engineering internships, Python backend/automation roles, and
-          technical collaborations.
-        </p>
-      </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
+          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+        </div>
 
-      <ul id="contact-mount" class="contact-list" aria-label="Contact links"></ul>
+        <ul class="footer-links" aria-label="Footer contact and social links">
+          <li>
+            <a class="contact-pill" href="https://github.com/Sibghat-Ullah016" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-pill" href="https://www.linkedin.com/in/sibghat-ullah-2b9457405" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span>
+            </a>
+          </li>
+          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email via Gmail"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail / Email</span></button><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
+          <li>
+            <span class="contact-meta-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sargodha, Pakistan</span>
+            </span>
+          </li>
+        </ul>
+      </div>
 
       <div class="footer-bottom">
         <span>Sibghat Ullah · Sargodha, Pakistan</span>
-        <span>Zero-build static HTML5 / CSS3 / Vanilla JS · GitHub Pages</span>
+        <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
       </div>
     </div>
   </footer>
 
-  <!-- Expandable Technical Specs Drawer -->
-  <div
-    id="spec-drawer"
-    class="drawer-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-hidden="true"
-    aria-labelledby="drawer-title"
-  >
-    <div class="drawer-panel">
-      <div class="drawer-header">
-        <div>
-          <div id="drawer-category" class="project-category"></div>
-          <h3 id="drawer-title" class="project-title"></h3>
-        </div>
-        <button
-          id="drawer-close-btn"
-          class="icon-btn"
-          type="button"
-          aria-label="Close technical specifications"
-        >
-          Close
-        </button>
-      </div>
-
-      <div id="drawer-body" class="drawer-body"></div>
-
-      <div class="drawer-footer">
-        <a
-          id="drawer-repo-link"
-          class="btn btn-primary btn-sm"
-          href="https://github.com/Sibghat-Ullah016"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Inspect Repository on GitHub
-        </a>
-        <button id="drawer-done-btn" class="btn btn-secondary btn-sm" type="button">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Architecture Diagram Lightbox -->
-  <div
-    id="diagram-lightbox"
-    class="lightbox-backdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-hidden="true"
-    aria-label="Architecture diagram fullscreen view"
-  >
-    <div class="lightbox-content">
-      <div class="lightbox-header">
-        <span>2-Layer Hybrid Architecture Diagram (3030 x 1590)</span>
-        <button
-          id="lightbox-close-btn"
-          class="icon-btn"
-          type="button"
-          aria-label="Close diagram preview"
-        >
-          Close (Esc)
-        </button>
-      </div>
-      <div class="lightbox-body">
-        <img id="lightbox-img" src="assets/hybrid_architecture.png" alt="Architecture diagram" />
-      </div>
-    </div>
+  <div id="contact-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span data-toast-message>Email address copied to clipboard</span>
   </div>
 </body>
 </html>

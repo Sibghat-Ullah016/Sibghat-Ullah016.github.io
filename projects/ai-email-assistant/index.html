@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Email Assistant — Case Study | Sibghat Ullah</title>
+  <meta name="description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta name="author" content="Sibghat Ullah" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://sibghat-ullah016.github.io/projects/ai-email-assistant/" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sibghat-ullah016.github.io/projects/ai-email-assistant/" />
+  <meta property="og:title" content="AI Email Assistant — Case Study | Sibghat Ullah" />
+  <meta property="og:description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Email Assistant — Case Study | Sibghat Ullah" />
+  <meta name="twitter:description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+
+  <!-- Prevent dark/light theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("su-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          if (saved === "light") {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#F8FAFC");
+          }
+        }
+      } catch (_e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
+  <script defer src="/js/theme.js"></script>
+  <script defer src="/js/nav.js"></script>
+  <script defer src="/js/contact.js"></script>
+  <script defer src="/js/motion.js"></script>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-aurora"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Sibghat Ullah — Home">
+        <span class="brand-badge" aria-hidden="true">SU</span>
+        <span>Sibghat Ullah</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span data-theme-label>Light</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-panel" class="mobile-menu-panel">
+      <ul>
+        <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <a class="breadcrumb" href="/projects/">
+          <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span>
+        </a>
+        <div>
+          <span class="eyebrow">Systems Case Study #02 · Autonomous Mail Daemon</span>
+        </div>
+        <h1 class="page-title">AI Email Assistant</h1>
+        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">Fail-Closed Python IMAP/SMTP Triage Daemon</p>
+        <p class="page-lead">Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, <code>BODY.PEEK[]</code> non-destructive inspection, fail-closed Pydantic classification, persistent <code>Message-ID</code> deduplication, <code>120s</code> per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.</p>
+
+        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>Python</li><li>IMAP / SMTP</li><li>Pydantic</li><li>RFC-3834</li><li>Guardrails</li></ul>
+
+        <div class="cta-row">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/Ai-email-assistant" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="overview-heading">
+      <div class="container">
+        <h2 id="overview-heading" class="sr-only">Problem and Architecture Overview</h2>
+        <div class="case-narrative" data-reveal-group>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Problem Context</span>
+            <h3 class="project-title" style="font-size:1.1rem;">Real-World Constraints</h3>
+            <p class="project-summary" style="margin:0;">Naive LLM email auto-responders are notoriously dangerous in production: they trigger infinite auto-reply storms with out-of-office bots, mark unread emails as seen before crashing mid-pipeline, hallucinate commitments on legal/financial threads, and fall victim to prompt injection embedded inside untrusted sender bodies.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Design Approach</span>
+            <h3 class="project-title" style="font-size:1.1rem;">System Architecture Summary</h3>
+            <p class="project-summary" style="margin:0;">An event-polling Python daemon separating non-destructive mailbox reads (<code>BODY.PEEK[]</code>), protocol-level loop detection (<code>RFC-3834</code>), schema-validated LLM classification (Pydantic fail-closed), persistent <code>Message-ID</code> deduplication, <code>120s</code> per-recipient burst rate limiting, and guarded SMTP reply dispatch.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">System Architecture</span>
+          <h2 id="arch-heading" class="section-title">IMAP/SMTP Fail-Closed Triage Pipeline</h2>
+        </div>
+        <figure class="diagram-figure" data-reveal>
+          <div class="diagram-toolbar">
+            <span>IMAP/SMTP Fail-Closed Triage Pipeline</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Theme-adaptive SVG</span>
+          </div>
+          <div class="svg-diagram-wrap">
+            
+<svg class="svg-diagram" viewBox="0 0 920 230" role="img" aria-label="AI Email Assistant pipeline: IMAP BODY.PEEK[] to RFC-3834 Loop Guard to Pydantic Fail-Closed Gate to Message-ID Dedup and 120s Cooldown to Guarded SMTP Dispatch">
+  <defs>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arr-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--emerald)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="42" width="152" height="116" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="88" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">STAGE 01</text>
+  <text x="88" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">IMAP Poller</text>
+  <text x="88" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">BODY.PEEK[]</text>
+  <text x="88" y="140" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Non-destructive</text>
+
+  <line x1="164" y1="100" x2="196" y2="100" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-sky)"/>
+
+  <rect x="200" y="42" width="156" height="116" rx="12" fill="var(--bg-elevated)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="278" y="76" text-anchor="middle" fill="var(--amber)" font-family="var(--font-mono)" font-size="11" font-weight="700">STAGE 02</text>
+  <text x="278" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">RFC-3834 Guard</text>
+  <text x="278" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">Loop Prevention</text>
+  <text x="278" y="140" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Drops bot storms</text>
+
+  <line x1="356" y1="100" x2="388" y2="100" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-sky)"/>
+
+  <rect x="392" y="42" width="164" height="116" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="474" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">STAGE 03</text>
+  <text x="474" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">Pydantic Gate</text>
+  <text x="474" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">Fail-Closed LLM</text>
+  <text x="474" y="140" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Fin/Legal block</text>
+
+  <line x1="556" y1="100" x2="588" y2="100" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-sky)"/>
+
+  <rect x="592" y="42" width="156" height="116" rx="12" fill="var(--bg-elevated)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="670" y="76" text-anchor="middle" fill="var(--amber)" font-family="var(--font-mono)" font-size="11" font-weight="700">STAGE 04</text>
+  <text x="670" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">State &amp; Limit</text>
+  <text x="670" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">Message-ID Dedup</text>
+  <text x="670" y="140" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">120s Cooldown</text>
+
+  <line x1="748" y1="100" x2="778" y2="100" stroke="var(--emerald)" stroke-width="2" marker-end="url(#arr-em)"/>
+
+  <rect x="782" y="42" width="126" height="116" rx="12" fill="var(--bg-elevated)" stroke="var(--emerald)" stroke-width="1.5"/>
+  <text x="845" y="76" text-anchor="middle" fill="var(--emerald)" font-family="var(--font-mono)" font-size="11" font-weight="700">DISPATCH</text>
+  <text x="845" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">SMTP Reply</text>
+  <text x="845" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Verified safe</text>
+  <text x="845" y="140" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">or halt closed</text>
+
+  <text x="460" y="198" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">Any schema error, loop header, or financial/legal flag halts reply without mutating mailbox Seen flags.</text>
+</svg>
+          </div>
+          <figcaption class="diagram-caption">Every untrusted message passes protocol loop checks, fail-closed schema validation, deduplication, and burst rate limits before SMTP dispatch is permitted.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisions-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">System Design</span>
+          <h2 id="decisions-heading" class="section-title">Key Engineering Decisions</h2>
+        </div>
+        <div class="grid-2" data-reveal-group>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">RFC-3834 Auto-Reply Loop Prevention</h3>
+            <p class="project-summary" style="margin:0;">Inspects standard auto-submission headers (<code>Auto-Submitted</code>, mailing-list headers, and automated mailer signatures) before drafting replies to prevent infinite bot-to-bot bounce loops.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Non-Destructive Mailbox Inspection (<code>BODY.PEEK[]</code>)</h3>
+            <p class="project-summary" style="margin:0;">Fetches raw payloads via <code>BODY.PEEK[]</code> so unread (<code>\Seen</code>) flags remain untouched if parsing, LLM inference, or network transport fails mid-flight.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Fail-Closed Pydantic Classification</h3>
+            <p class="project-summary" style="margin:0;">Validates every triage response against strict Pydantic models; malformed JSON, missing fields, or low-confidence classifications halt automated sending instead of falling through.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Persistent <code>Message-ID</code> Deduplication &amp; <code>120s</code> Burst Cooldown</h3>
+            <p class="project-summary" style="margin:0;">Persists processed <code>Message-ID</code> identifiers across restarts and enforces a <code>120s</code> per-recipient burst cooldown to guarantee idempotent, bounded outbound traffic.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Financial &amp; Legal Prompt-Injection Guardrails</h3>
+            <p class="project-summary" style="margin:0;">Flags and blocks automated responses on sensitive financial, billing, or legal directives while isolating untrusted email bodies from system instructions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section-tight" aria-labelledby="threats-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Failure-Mode Matrix</span>
+          <h2 id="threats-heading" class="section-title">Threat &amp; Failure Controls</h2>
+        </div>
+        <div class="grid-2" data-reveal-group>
+          <article class="audit-item" data-tone="accent" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <h3 class="audit-item-title">Auto-Responder Bounce Storm</h3>
+              </div>
+            </div>
+            <p class="audit-item-detail"><code>RFC-3834</code> header inspection drops auto-generated and list traffic before inference.</p>
+          </article>
+          <article class="audit-item" data-tone="accent" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <h3 class="audit-item-title">Silent Data Loss on Crash</h3>
+              </div>
+            </div>
+            <p class="audit-item-detail"><code>BODY.PEEK[]</code> keeps <code>\Seen</code> state intact until full processing succeeds.</p>
+          </article>
+          <article class="audit-item" data-tone="accent" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <h3 class="audit-item-title">Duplicate Replies After Restart</h3>
+              </div>
+            </div>
+            <p class="audit-item-detail">Persistent <code>Message-ID</code> store + <code>120s</code> per-recipient burst cooldown.</p>
+          </article>
+          <article class="audit-item" data-tone="accent" data-reveal>
+            <div class="audit-item-top">
+              <div class="audit-title-group">
+                <span class="audit-icon"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <h3 class="audit-item-title">Prompt Injection / Legal Liability</h3>
+              </div>
+            </div>
+            <p class="audit-item-detail">Fail-closed Pydantic gating + explicit financial/legal escalation policy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Project navigation">
+      <div class="container">
+        <div class="case-pager">
+          <a class="btn btn-secondary btn-sm" href="/projects/fake-job-posting/">
+            <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Previous: Fake Job Posting Detector</span>
+          </a>
+          <a class="btn btn-secondary btn-sm" href="/projects/docudigest/">
+            <span>Next: DocuDigest</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
+          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+        </div>
+
+        <ul class="footer-links" aria-label="Footer contact and social links">
+          <li>
+            <a class="contact-pill" href="https://github.com/Sibghat-Ullah016" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-pill" href="https://www.linkedin.com/in/sibghat-ullah-2b9457405" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span>
+            </a>
+          </li>
+          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email via Gmail"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail / Email</span></button><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
+          <li>
+            <span class="contact-meta-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sargodha, Pakistan</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sibghat Ullah · Sargodha, Pakistan</span>
+        <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="contact-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span data-toast-message>Email address copied to clipboard</span>
+  </div>
+</body>
+</html>

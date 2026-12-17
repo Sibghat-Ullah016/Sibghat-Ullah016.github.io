@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuDigest — Case Study | Sibghat Ullah</title>
+  <meta name="description" content="Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON." />
+  <meta name="author" content="Sibghat Ullah" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://sibghat-ullah016.github.io/projects/docudigest/" />
+
+  <!-- OpenGraph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sibghat-ullah016.github.io/projects/docudigest/" />
+  <meta property="og:title" content="DocuDigest — Case Study | Sibghat Ullah" />
+  <meta property="og:description" content="Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON." />
+  <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DocuDigest — Case Study | Sibghat Ullah" />
+  <meta name="twitter:description" content="Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON." />
+  <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338BDF8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%2338BDF8'%3ESU%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" />
+
+  <!-- Prevent dark/light theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("su-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+          if (saved === "light") {
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", "#F8FAFC");
+          }
+        }
+      } catch (_e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/motion.css" />
+  <script defer src="/js/theme.js"></script>
+  <script defer src="/js/nav.js"></script>
+  <script defer src="/js/contact.js"></script>
+  <script defer src="/js/motion.js"></script>
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-aurora"></div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="Sibghat Ullah — Home">
+        <span class="brand-badge" aria-hidden="true">SU</span>
+        <span>Sibghat Ullah</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch to light theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span data-theme-label>Light</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Open navigation menu"
+        >
+          <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu-panel" class="mobile-menu-panel">
+      <ul>
+        <li><a href="/">Home</a></li>
+          <li><a href="/projects/" aria-current="page">Projects</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <a class="breadcrumb" href="/projects/">
+          <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span>
+        </a>
+        <div>
+          <span class="eyebrow">Systems Case Study #03 · Document Pipeline CLI</span>
+        </div>
+        <h1 class="page-title">DocuDigest</h1>
+        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">Layout-Aware PDF Ingestion &amp; Adaptive Summarization CLI</p>
+        <p class="page-lead">Modular Python PDF ingestion, layout-aware extraction, sliding-window chunking, and adaptive Gemini summarization CLI exporting structured Markdown and JSON.</p>
+
+        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>Python</li><li>PDF Parsing</li><li>Sliding Window</li><li>Gemini API</li><li>CLI</li></ul>
+
+        <div class="cta-row">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/DocuDigest" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="overview-heading">
+      <div class="container">
+        <h2 id="overview-heading" class="sr-only">Problem and Architecture Overview</h2>
+        <div class="case-narrative" data-reveal-group>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Problem Context</span>
+            <h3 class="project-title" style="font-size:1.1rem;">Real-World Constraints</h3>
+            <p class="project-summary" style="margin:0;">Standard PDF-to-LLM scripts dump flat, scrambled text across multi-column pages and break abruptly at context limits—dropping cross-page details and producing inconsistent free-form prose that cannot feed downstream automation.</p>
+          </article>
+          <article class="card" data-reveal>
+            <span class="eyebrow">Design Approach</span>
+            <h3 class="project-title" style="font-size:1.1rem;">System Architecture Summary</h3>
+            <p class="project-summary" style="margin:0;">A decoupled Python CLI pipeline separating PDF ingestion, layout-aware text extraction, overlapping sliding-window chunking, adaptive Gemini synthesis, and deterministic dual-format export (Markdown + JSON).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">System Architecture</span>
+          <h2 id="arch-heading" class="section-title">Modular PDF Ingestion &amp; Synthesis Pipeline</h2>
+        </div>
+        <figure class="diagram-figure" data-reveal>
+          <div class="diagram-toolbar">
+            <span>Modular PDF Ingestion &amp; Synthesis Pipeline</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">Theme-adaptive SVG</span>
+          </div>
+          <div class="svg-diagram-wrap">
+            
+<svg class="svg-diagram" viewBox="0 0 920 220" role="img" aria-label="DocuDigest pipeline: PDF Input to Layout Extraction to Sliding-Window Chunker to Adaptive Gemini Summarizer to Markdown and JSON Export">
+  <defs>
+    <marker id="arr-dd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arr-dd-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--emerald)"/>
+    </marker>
+  </defs>
+  <rect x="12" y="42" width="144" height="114" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="84" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">INGEST</text>
+  <text x="84" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">PDF Input</text>
+  <text x="84" y="124" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">CLI Arguments</text>
+
+  <line x1="156" y1="99" x2="188" y2="99" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-dd)"/>
+
+  <rect x="192" y="42" width="160" height="114" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="272" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">EXTRACT</text>
+  <text x="272" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">Layout Parser</text>
+  <text x="272" y="124" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Reading-order blocks</text>
+
+  <line x1="352" y1="99" x2="384" y2="99" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-dd)"/>
+
+  <rect x="388" y="42" width="164" height="114" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="470" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">SEGMENT</text>
+  <text x="470" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">Sliding Window</text>
+  <text x="470" y="124" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Bounded overlap</text>
+
+  <line x1="552" y1="99" x2="584" y2="99" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-dd)"/>
+
+  <rect x="588" y="42" width="156" height="114" rx="12" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="666" y="76" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="11" font-weight="700">SYNTHESIZE</text>
+  <text x="666" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">Adaptive Gemini</text>
+  <text x="666" y="124" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Single / Multi-pass</text>
+
+  <line x1="744" y1="99" x2="774" y2="99" stroke="var(--emerald)" stroke-width="2" marker-end="url(#arr-dd-em)"/>
+
+  <rect x="778" y="42" width="130" height="114" rx="12" fill="var(--bg-elevated)" stroke="var(--emerald)" stroke-width="1.5"/>
+  <text x="843" y="76" text-anchor="middle" fill="var(--emerald)" font-family="var(--font-mono)" font-size="11" font-weight="700">EXPORT</text>
+  <text x="843" y="100" text-anchor="middle" fill="var(--text)" font-family="var(--font-sans)" font-size="14" font-weight="700">MD + JSON</text>
+  <text x="843" y="124" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-sans)" font-size="11">Dual structured</text>
+
+  <text x="460" y="192" text-anchor="middle" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="11">Modular stage boundaries keep extraction, chunk sizing, and export schemas decoupled.</text>
+</svg>
+          </div>
+          <figcaption class="diagram-caption">Each pipeline stage has clean input/output contracts so extraction, chunk sizing, and export schemas evolve independently.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="decisions-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">System Design</span>
+          <h2 id="decisions-heading" class="section-title">Key Engineering Decisions</h2>
+        </div>
+        <div class="grid-2" data-reveal-group>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Layout-Aware PDF Extraction</h3>
+            <p class="project-summary" style="margin:0;">Preserves reading order and structural section boundaries across documents instead of flattening raw PDF text objects out of sequence.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Sliding-Window Chunking</h3>
+            <p class="project-summary" style="margin:0;">Partitions long PDFs into bounded overlapping windows so semantic continuity across page and paragraph boundaries survives model context limits.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Adaptive Gemini Summarization</h3>
+            <p class="project-summary" style="margin:0;">Routes concise documents through a direct synthesis pass while scaling cleanly to multi-window aggregation for lengthy technical PDFs.</p>
+          </article>
+          <article class="card" data-reveal>
+            <h3 class="project-title" style="font-size:1.05rem;">Deterministic Dual Export (Markdown &amp; JSON)</h3>
+            <p class="project-summary" style="margin:0;">Produces clean human-readable Markdown alongside structured JSON records ready for indexing, auditing, or downstream scripts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section-tight" aria-labelledby="sample-heading">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Structured Output Contract</span>
+          <h2 id="sample-heading" class="section-title">Sample JSON Export Schema</h2>
+        </div>
+        <pre data-reveal><code>{
+  &quot;source&quot;: &quot;technical_report.pdf&quot;,
+  &quot;chunks_processed&quot;: 8,
+  &quot;summary&quot;: {
+    &quot;executive_overview&quot;: &quot;Structured synthesis generated via sliding-window pass.&quot;,
+    &quot;key_findings&quot;: [
+      &quot;Preserves reading order across multi-section pages&quot;,
+      &quot;Exports matching Markdown and machine-readable JSON&quot;
+    ]
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="section-tight" aria-label="Project navigation">
+      <div class="container">
+        <div class="case-pager">
+          <a class="btn btn-secondary btn-sm" href="/projects/ai-email-assistant/">
+            <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Previous: AI Email Assistant</span>
+          </a>
+          <a class="btn btn-secondary btn-sm" href="/projects/ai-telegram-bot/">
+            <span>Next: AI Telegram Bot</span><svg class="icon icon-arrow-right icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
+          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+        </div>
+
+        <ul class="footer-links" aria-label="Footer contact and social links">
+          <li>
+            <a class="contact-pill" href="https://github.com/Sibghat-Ullah016" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-pill" href="https://www.linkedin.com/in/sibghat-ullah-2b9457405" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span>
+            </a>
+          </li>
+          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email via Gmail"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail / Email</span></button><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
+          <li>
+            <span class="contact-meta-pill">
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sargodha, Pakistan</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sibghat Ullah · Sargodha, Pakistan</span>
+        <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="contact-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <span data-toast-message>Email address copied to clipboard</span>
+  </div>
+</body>
+</html>
