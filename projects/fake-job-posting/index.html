@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fake Job Posting Detector — Case Study | Sibghat Ullah</title>
-  <meta name="description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta name="description" content="Hybrid fraud detection pipeline combining a leakage-free PyTorch MLP with deterministic scam-policy guardrails (0.9011 PR-AUC, ~121 ms CPU, 5.27 MB)." />
   <meta name="author" content="Sibghat Ullah" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#09090B" />
@@ -14,14 +14,44 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sibghat-ullah016.github.io/projects/fake-job-posting/" />
   <meta property="og:title" content="Fake Job Posting Detector — Case Study | Sibghat Ullah" />
-  <meta property="og:description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta property="og:description" content="Hybrid fraud detection pipeline combining a leakage-free PyTorch MLP with deterministic scam-policy guardrails (0.9011 PR-AUC, ~121 ms CPU, 5.27 MB)." />
   <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer social card" />
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fake Job Posting Detector — Case Study | Sibghat Ullah" />
-  <meta name="twitter:description" content="End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU." />
+  <meta name="twitter:description" content="Hybrid fraud detection pipeline combining a leakage-free PyTorch MLP with deterministic scam-policy guardrails (0.9011 PR-AUC, ~121 ms CPU, 5.27 MB)." />
   <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer social card" />
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Fake Job Posting Detector",
+  "description": "Hybrid fraud detection pipeline combining a leakage-free PyTorch MLP with deterministic scam-policy guardrails (0.9011 PR-AUC, ~121 ms CPU, 5.27 MB).",
+  "url": "https://sibghat-ullah016.github.io/projects/fake-job-posting/",
+  "codeRepository": "https://github.com/Sibghat-Ullah016/Fake-Job-Posting",
+  "programmingLanguage": "Python",
+  "keywords": [
+    "PyTorch MLP",
+    "scikit-learn",
+    "StratifiedGroupKFold",
+    "Calibration",
+    "Streamlit",
+    "SHA-256"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Sibghat Ullah",
+    "url": "https://sibghat-ullah016.github.io/"
+  },
+  "softwareVersion": "v1.0.0"
+}
+  </script>
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%235B7CFA' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%23F4F4F5'%3ESU%3C/text%3E%3C/svg%3E" />
@@ -29,7 +59,7 @@
   <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 
   <!-- Prevent dark/light theme flash before paint -->
   <script>
@@ -61,7 +91,6 @@
 <body>
   <div class="bg-ambient" aria-hidden="true">
     <div class="bg-grid"></div>
-    <div class="bg-grid-shimmer"></div>
     <div class="bg-aurora"></div>
   </div>
 
@@ -126,19 +155,47 @@
         <a class="breadcrumb" href="/projects/">
           <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span>
         </a>
-        <div>
-          <span class="eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
-        </div>
-        <h1 class="page-title">Fake Job Posting Detector</h1>
-        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">2-Layer Hybrid ML + Policy Guardrail System</p>
-        <p class="page-lead">End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.</p>
+        <div class="case-hero-grid">
+          <div class="case-hero-copy">
+            <div>
+              <span class="eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
+            </div>
+            <h1 class="page-title">Fake Job Posting Detector</h1>
+            <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">2-Layer Hybrid ML + Policy Guardrail System</p>
+            <p class="page-lead">End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.</p>
 
-        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>PyTorch MLP</li><li>scikit-learn</li><li>StratifiedGroupKFold</li><li>Calibration</li><li>Streamlit</li><li>SHA-256</li></ul>
+            <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>PyTorch MLP</li><li>scikit-learn</li><li>StratifiedGroupKFold</li><li>Calibration</li><li>Streamlit</li><li>SHA-256</li></ul>
 
-        <div class="cta-row">
-          <a class="btn btn-primary btn-sm" href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/" target="_blank" rel="noopener noreferrer"><svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Open Live Streamlit Demo</span></a>
+            <div class="cta-row">
+              <a class="btn btn-primary btn-sm" href="https://fake-job-posting-ytbnh59sshdbksflbjwdba.streamlit.app/" target="_blank" rel="noopener noreferrer"><svg class="icon icon-external icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Open Live Streamlit Demo</span></a>
           <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/Sibghat-Ullah016/Fake-Job-Posting/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg><span>Release v1.0.0 (SHA-256)</span></a>
+            </div>
+          </div>
+
+          <aside class="case-emblem-card" aria-label="ML-01 · FRAUD SHIELD">
+            <div class="case-emblem-stage">
+              <span class="emblem-tick emblem-tick-tl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-tr" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-bl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-br" aria-hidden="true"></span>
+              <svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" stroke="var(--border-hover)" stroke-dasharray="3 5" />
+                <path d="M60 14 A46 46 0 0 1 103 44" stroke="var(--accent)" />
+                <path d="M60 106 A46 46 0 0 1 17 76" stroke="var(--warm)" />
+                <line x1="60" y1="8" x2="60" y2="16" stroke="var(--border-hover)" />
+                <line x1="60" y1="104" x2="60" y2="112" stroke="var(--border-hover)" />
+                <line x1="8" y1="60" x2="16" y2="60" stroke="var(--border-hover)" />
+                <line x1="104" y1="60" x2="112" y2="60" stroke="var(--border-hover)" />
+                <path d="M60 25 L87 35 V57 C87 74 75 88 60 95 C45 88 33 74 33 57 V35 Z" stroke="var(--text)" />
+                <circle cx="60" cy="58" r="15" stroke="var(--accent)" />
+                <path d="M54 58 L58 62 L67 53" stroke="var(--warm)" />
+                <circle cx="103" cy="44" r="2.2" fill="var(--accent)" stroke="none" />
+                <circle cx="17" cy="76" r="2.2" fill="var(--warm)" stroke="none" />
+              </svg>
+            </div>
+            <div class="case-emblem-footer">ML-01 · FRAUD SHIELD</div>
+          </aside>
         </div>
       </div>
     </section>
@@ -186,7 +243,7 @@
                 alt="2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict."
                 width="3030"
                 height="1590"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </picture>
@@ -319,7 +376,7 @@
       </div>
       <div class="lightbox-hint">Scroll horizontally or vertically to inspect fine diagram labels on mobile screens. Press Esc to close.</div>
       <div class="lightbox-body">
-        <img src="/assets/hybrid_architecture.png" alt="2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict." width="3030" height="1590" />
+        <img data-src="/assets/hybrid_architecture.png" alt="2-Layer Hybrid Fake Job Posting Detection Architecture showing User Input flowing into Layer 1 Leakage-Free PyTorch MLP and Layer 2 Modern Scam Policy Guardrail, producing a 4-Way Transparent Final System Verdict." width="3030" height="1590" decoding="async" />
       </div>
     </dialog>
   </main>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sibghat-ullah016.github.io/sitemap.xml

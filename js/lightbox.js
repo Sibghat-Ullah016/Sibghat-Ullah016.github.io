@@ -10,6 +10,10 @@
   document.querySelectorAll("[data-open-lightbox]").forEach(function (trigger) {
     trigger.addEventListener("click", function () {
       lastTrigger = trigger;
+      const deferredImg = dialog.querySelector("img[data-src]");
+      if (deferredImg && !deferredImg.getAttribute("src")) {
+        deferredImg.setAttribute("src", deferredImg.getAttribute("data-src"));
+      }
       dialog.showModal();
       if (closeBtn) closeBtn.focus();
     });

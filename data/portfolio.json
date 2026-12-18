@@ -54,6 +54,7 @@
       "category": "Applied ML · Hybrid Fraud Detection",
       "title": "Fake Job Posting Detector",
       "subtitle": "2-Layer Hybrid ML + Policy Guardrail System",
+      "metaDescription": "Hybrid fraud detection pipeline combining a leakage-free PyTorch MLP with deterministic scam-policy guardrails (0.9011 PR-AUC, ~121 ms CPU, 5.27 MB).",
       "shortSummary": "End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.",
       "problem": "Public job boards suffer from heavily imbalanced fraudulent listings (under 5% positive class), and historical benchmark datasets like EMSCAD (2012–2014) fail silently on modern scams involving crypto rails, upfront fees, or encrypted chat onboarding. Standard academic solutions inflate scores through random-split company leakage and ship uncalibrated logits that break on consumer CPU hardware.",
       "tradeoffs": "Instead of fine-tuning a heavy transformer (e.g., DeBERTa) that demands GPU memory and adds second-scale CPU latency, Layer 1 pairs unified TF-IDF n-grams + structured encoding with a compact PyTorch MLP (5.27 MB, ~121 ms CPU). Layer 2 runs deterministic 2024–2026 scam-policy rules completely independently—never mutating Layer 1's calibrated probability—so reviewers inspect both the statistical risk score and explicit policy evidence side-by-side.",
@@ -169,6 +170,7 @@
       "category": "Autonomous Daemon · Reliability Engineering",
       "title": "AI Email Assistant",
       "subtitle": "Fail-Closed Python IMAP/SMTP Triage Daemon",
+      "metaDescription": "Fail-closed Python IMAP/SMTP triage daemon with RFC-3834 loop prevention, BODY.PEEK[] reads, Pydantic gating, Message-ID dedup, and 120s cooldowns.",
       "shortSummary": "Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, `BODY.PEEK[]` non-destructive inspection, fail-closed Pydantic classification, persistent `Message-ID` deduplication, `120s` per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.",
       "problem": "Naive LLM email auto-responders are notoriously dangerous in production: they trigger infinite auto-reply storms with out-of-office bots, mark unread emails as seen before crashing mid-pipeline, hallucinate commitments on legal/financial threads, and fall victim to prompt injection embedded inside untrusted sender bodies.",
       "architectureSummary": "An event-polling Python daemon separating non-destructive mailbox reads (`BODY.PEEK[]`), protocol-level loop detection (`RFC-3834`), schema-validated LLM classification (Pydantic fail-closed), persistent `Message-ID` deduplication, `120s` per-recipient burst rate limiting, and guarded SMTP reply dispatch.",
@@ -291,6 +293,7 @@
       "category": "Async Bot · Edge Proxy Bridge",
       "title": "AI Telegram Bot",
       "subtitle": "Async Gemini Assistant with Cloudflare Worker DPI Relay",
+      "metaDescription": "Async Gemini Telegram bot in Python with per-user sliding-window memory, 5 commands with ADMIN_USER_ID RBAC, and a Cloudflare Worker DPI proxy relay.",
       "shortSummary": "Asynchronous Gemini Telegram assistant with per-user sliding-window memory, 5 commands (`/start`, `/help`, `/status`, `/clear`, `/stop`) with `ADMIN_USER_ID` access control, and a Cloudflare Worker reverse-proxy bridge for DPI bypass.",
       "problem": "Deploying personal AI assistants on Telegram faces three practical production hurdles: unbounded chat histories exhaust token budgets, unguarded lifecycle commands expose bots to abuse, and regional Deep Packet Inspection (DPI) drops direct connections to Telegram Bot API endpoints.",
       "architectureSummary": "An `asyncio`-based Python Telegram bot maintaining isolated per-user sliding-window conversation buffers, enforcing `ADMIN_USER_ID` RBAC on privileged operational commands, and relaying Telegram API traffic through a lightweight Cloudflare Worker reverse-proxy bridge.",
@@ -447,7 +450,7 @@
         "step": "04",
         "icon": "check-circle",
         "title": "Reproducible Shipping",
-        "detail": "Pinned dependencies, SHA-256 verified release artifacts (\u000b1.0.0), strict Git/PII hygiene, automated verification, and live inspectable demos."
+        "detail": "Pinned dependencies, SHA-256 verified release artifacts (v1.0.0), strict Git/PII hygiene, automated verification, and live inspectable demos."
       }
     ],
     "timeline": [

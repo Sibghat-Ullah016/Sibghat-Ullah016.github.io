@@ -44,7 +44,7 @@ img {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
 }
 
@@ -109,7 +109,7 @@ code,
   border-radius: 5px;
   background: var(--bg-code);
   border: 1px solid var(--border-code);
-  color: var(--accent);
+  color: var(--accent-text);
   word-break: break-word;
 }
 

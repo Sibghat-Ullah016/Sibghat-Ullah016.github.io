@@ -1,16 +1,14 @@
 /* ==========================================================================
-   Motion, Curated Hero Mesh, Animated Architectural Grid & Multi-Device Hero
-   GPU-only (transform, opacity, background-position). Fail-safe without JS.
+   Motion, Curated Hero Mesh, Static Architectural Grid & Multi-Device Hero
+   Strict GPU-composited only (transform, opacity). Zero paint thrashing.
    ========================================================================== */
 
 :root {
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Architectural Grid & Shimmer Tokens (Dark Obsidian) */
+  /* Static Architectural Grid Tokens (Dark Obsidian) */
   --grid-line: rgba(255, 255, 255, 0.055);
   --grid-dot: rgba(255, 255, 255, 0.14);
-  --grid-shimmer-line: rgba(91, 124, 250, 0.24);
-  --grid-shimmer-warm: rgba(212, 180, 131, 0.16);
 
   /* Dual-Orb Ambient Mesh (Dark Obsidian) */
   --orb-cobalt: rgba(91, 124, 250, 0.14);
@@ -27,8 +25,6 @@
 [data-theme="light"] {
   --grid-line: rgba(17, 19, 24, 0.05);
   --grid-dot: rgba(17, 19, 24, 0.12);
-  --grid-shimmer-line: rgba(37, 78, 219, 0.16);
-  --grid-shimmer-warm: rgba(180, 138, 90, 0.14);
 
   --orb-cobalt: rgba(37, 78, 219, 0.065);
   --orb-warm: rgba(180, 138, 90, 0.075);
@@ -92,7 +88,7 @@ main {
 }
 
 /* --------------------------------------------------------------------------
-   2. Visibly Animated Two-Layer Minimalist Architectural Background
+   2. Static Architectural Grid + Lightweight GPU-Composited Ambient Aurora
    -------------------------------------------------------------------------- */
 .bg-ambient {
   position: fixed;
@@ -100,9 +96,10 @@ main {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
 }
 
-/* Layer A: Crisp 32px Hairline Grid + Intersection Dots with Vignette Mask */
+/* Layer A: Static 32px Hairline Grid + Intersection Dots (Zero repaint cost) */
 .bg-grid {
   position: absolute;
   inset: 0;
@@ -125,62 +122,39 @@ main {
   );
 }
 
-/* Layer B1: Continuous Diagonal Shimmer Wave Illuminating Grid Intersections */
-.bg-grid-shimmer {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-    118deg,
-    transparent 0%,
-    transparent 36%,
-    var(--grid-shimmer-line) 48%,
-    var(--grid-shimmer-warm) 54%,
-    transparent 66%,
-    transparent 100%
-  );
-  background-size: 260% 260%;
-  animation: grid-shimmer 22s linear infinite;
-  -webkit-mask-image:
-    radial-gradient(circle, #000 1.4px, transparent 1.4px),
-    linear-gradient(to right, #000 1px, transparent 1px),
-    linear-gradient(to bottom, #000 1px, transparent 1px);
-  -webkit-mask-size: 32px 32px;
-  mask-image:
-    radial-gradient(circle, #000 1.4px, transparent 1.4px),
-    linear-gradient(to right, #000 1px, transparent 1px),
-    linear-gradient(to bottom, #000 1px, transparent 1px);
-  mask-size: 32px 32px;
-}
-
-@keyframes grid-shimmer {
-  0% {
-    background-position: 110% 0%;
-  }
-  100% {
-    background-position: -110% 100%;
-  }
-}
-
-/* Layer B2: Slow-Breathing Dual-Orb Gradient Mesh */
+/* Layer B: Single Lightweight Compositor-Only Ambient Aurora (transform + opacity) */
 .bg-aurora {
   position: absolute;
-  inset: -14%;
+  inset: -12%;
   background:
-    radial-gradient(circle 520px at 18% 20%, var(--orb-cobalt), transparent 72%),
-    radial-gradient(circle 480px at 84% 26%, var(--orb-warm), transparent 72%);
-  will-change: transform;
+    radial-gradient(
+      circle 520px at 18% 20%,
+      var(--orb-cobalt) 0%,
+      rgba(91, 124, 250, 0.04) 42%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 480px at 84% 26%,
+      var(--orb-warm) 0%,
+      rgba(212, 180, 131, 0.03) 42%,
+      transparent 72%
+    );
+  will-change: transform, opacity;
   animation: aurora-drift 24s ease-in-out infinite alternate;
 }
 
 @keyframes aurora-drift {
   0% {
-    transform: translate3d(-1.5%, -1%, 0) scale(1);
+    transform: translate3d(-1.5%, -1%, 0);
+    opacity: 0.88;
   }
   50% {
-    transform: translate3d(2%, 1.5%, 0) scale(1.03);
+    transform: translate3d(2%, 1.5%, 0);
+    opacity: 1;
   }
   100% {
-    transform: translate3d(-1%, 2%, 0) scale(1.01);
+    transform: translate3d(-1%, 2%, 0);
+    opacity: 0.9;
   }
 }
 
@@ -399,8 +373,6 @@ main {
   padding: 0.44rem 0.78rem;
   border-radius: 999px;
   background: var(--bg-badge-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
   font-size: 0.73rem;
@@ -474,7 +446,7 @@ main {
   padding: 0.22rem 0.55rem;
   border-radius: var(--radius-sm);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   border: 1px solid var(--border-code);
 }
 
@@ -522,7 +494,7 @@ main {
 .timeline-org {
   font-family: var(--font-mono);
   font-size: 0.81rem;
-  color: var(--warm);
+  color: var(--warm-text);
   margin: 0.25rem 0 0.65rem;
 }
 
@@ -566,10 +538,20 @@ html.js-motion [data-reveal].is-revealed {
 .contact-card,
 .stack-card,
 .process-card,
+.signal-item {
+  overflow: hidden;
+}
+
+.card,
+.project-card,
+.spotlight-card,
+.metric-box,
+.contact-card,
+.stack-card,
+.process-card,
 .signal-item,
 .timeline-item {
   position: relative;
-  overflow: hidden;
   transition:
     transform 240ms var(--ease-out-expo),
     border-color 200ms ease,
@@ -750,7 +732,6 @@ html.js-motion [data-reveal].is-revealed {
 
   main,
   .bg-aurora,
-  .bg-grid-shimmer,
   .status-dot,
   .typing-cursor,
   .float-badge-top,
@@ -758,8 +739,7 @@ html.js-motion [data-reveal].is-revealed {
     animation: none !important;
   }
 
-  .typing-cursor,
-  .bg-grid-shimmer {
+  .typing-cursor {
     display: none;
   }
 

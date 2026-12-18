@@ -50,6 +50,7 @@ class PageAuditor(HTMLParser):
         self.og_props: set[str] = set()
         self.has_title = False
         self.has_canonical = False
+        self.has_noindex = False
         self.has_favicon = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -69,6 +70,8 @@ class PageAuditor(HTMLParser):
 
         if tag == "meta" and ad.get("property", "").startswith("og:"):
             self.og_props.add(ad["property"])
+        if tag == "meta" and ad.get("name") == "robots" and "noindex" in ad.get("content", "").lower():
+            self.has_noindex = True
 
         if ad.get("id", "").endswith("-mount"):
             self.empty_mounts.append(ad["id"])
@@ -87,6 +90,9 @@ class PageAuditor(HTMLParser):
         src = ad.get("src", "")
         if src.startswith("/") and not src.startswith("//"):
             self.asset_paths.append(src)
+        data_src = ad.get("data-src", "")
+        if data_src.startswith("/") and not data_src.startswith("//"):
+            self.asset_paths.append(data_src)
 
         srcset = ad.get("srcset", "")
         if srcset:
@@ -106,6 +112,9 @@ class PageAuditor(HTMLParser):
         src = ad.get("src", "")
         if src.startswith("/") and not src.startswith("//"):
             self.asset_paths.append(src)
+        data_src = ad.get("data-src", "")
+        if data_src.startswith("/") and not data_src.startswith("//"):
+            self.asset_paths.append(data_src)
         srcset = ad.get("srcset", "")
         if srcset:
             for candidate in srcset.split(","):
@@ -114,6 +123,8 @@ class PageAuditor(HTMLParser):
                     self.asset_paths.append(url)
         if tag == "meta" and ad.get("property", "").startswith("og:"):
             self.og_props.add(ad["property"])
+        if tag == "meta" and ad.get("name") == "robots" and "noindex" in ad.get("content", "").lower():
+            self.has_noindex = True
         if tag == "link":
             if ad.get("rel") == "canonical":
                 self.has_canonical = True
@@ -135,6 +146,27 @@ class PageAuditor(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.in_code_or_script == 0 and "`" in data:
             self.raw_backtick_hits.append(data.strip()[:60])
+
+
+def find_control_chars(text: str) -> list[str]:
+    """Return hex codes for disallowed ASCII control chars (ord < 32, excluding \\n, \\r, \\t)."""
+    return sorted({f"U+{ord(c):04X}" for c in text if ord(c) < 32 and c not in ("\n", "\r", "\t")})
+
+
+def walk_json_strings(obj: object) -> list[str]:
+    if isinstance(obj, str):
+        return [obj]
+    if isinstance(obj, list):
+        out: list[str] = []
+        for item in obj:
+            out.extend(walk_json_strings(item))
+        return out
+    if isinstance(obj, dict):
+        out = []
+        for val in obj.values():
+            out.extend(walk_json_strings(val))
+        return out
+    return []
 
 
 def resolve_root_path(url_path: str) -> Path:
@@ -161,7 +193,11 @@ def main() -> int:
             failures.append("data/portfolio.json still contains placeholderLabel")
         if "utm_" in raw_json:
             failures.append("data/portfolio.json still contains utm_ tracking parameters")
-        print("OK: data/portfolio.json valid (4 projects, 0 utm_ params, 0 placeholderLabel)")
+        raw_ctrl = find_control_chars(raw_json)
+        decoded_ctrl = find_control_chars("".join(walk_json_strings(data)))
+        if raw_ctrl or decoded_ctrl:
+            failures.append(f"data/portfolio.json contains control characters: {sorted(set(raw_ctrl + decoded_ctrl))}")
+        print("OK: data/portfolio.json valid (4 projects, 0 utm_ params, 0 placeholderLabel, 0 control chars)")
     except Exception as exc:
         failures.append(f"Invalid data/portfolio.json: {exc}")
 
@@ -205,10 +241,20 @@ def main() -> int:
             failures.append(f"{rel}: Raw literal backticks outside <code>: {auditor.raw_backtick_hits}")
         if auditor.bad_external_links:
             failures.append(f"{rel}: External links missing rel='noopener noreferrer': {auditor.bad_external_links}")
-        if not auditor.has_title or not auditor.has_canonical or not auditor.has_favicon:
-            failures.append(f"{rel}: Missing title/canonical/favicon")
+        if not auditor.has_title or not auditor.has_favicon:
+            failures.append(f"{rel}: Missing title/favicon")
+        if rel == "404.html":
+            if not auditor.has_noindex:
+                failures.append("404.html: Missing <meta name='robots' content='noindex, ...'>")
+            if auditor.has_canonical:
+                failures.append("404.html: Should not emit a self-referencing canonical tag")
+        elif not auditor.has_canonical:
+            failures.append(f"{rel}: Missing canonical link")
         if not {"og:title", "og:description", "og:image", "og:url"}.issubset(auditor.og_props):
             failures.append(f"{rel}: Incomplete OpenGraph tags: {auditor.og_props}")
+        ctrl_hits = find_control_chars(text)
+        if ctrl_hits:
+            failures.append(f"{rel}: Contains disallowed control characters: {ctrl_hits}")
 
         # Strict heading hierarchy check: exactly 1 h1, no skipped levels (next <= prev + 1)
         h1_count = auditor.headings.count(1)
@@ -247,6 +293,25 @@ def main() -> int:
         failures.append("index.html: Expected pre-rendered literal <h1 ... data-type-once>Sibghat Ullah</h1>")
     if 'name="color-scheme" content="dark light"' not in home_html:
         failures.append("index.html: Missing <meta name='color-scheme' content='dark light'>")
+    if 'fetchpriority="high"' not in home_html:
+        failures.append("index.html: Missing fetchpriority='high' on Hero LCP portrait")
+    if 'src="/assets/profile.jpg"' in home_html:
+        failures.append("index.html: Still references raw 1.46 MB /assets/profile.jpg instead of compressed profile-800.jpg")
+
+    sitemap_path = ROOT / "sitemap.xml"
+    robots_path = ROOT / "robots.txt"
+    if not sitemap_path.is_file():
+        failures.append("Missing sitemap.xml at repository root")
+    else:
+        sm_txt = sitemap_path.read_text(encoding="utf-8")
+        if "404.html" in sm_txt:
+            failures.append("sitemap.xml must exclude 404.html")
+    if not robots_path.is_file():
+        failures.append("Missing robots.txt at repository root")
+    else:
+        rb_txt = robots_path.read_text(encoding="utf-8")
+        if "sitemap.xml" not in rb_txt:
+            failures.append("robots.txt missing Sitemap directive")
 
     # Zero-cyan & zero-stale-profile.png sweep across all CSS, JS, JSON, build.py, and generated HTML
     cyan_pat = re.compile(
@@ -279,13 +344,17 @@ def main() -> int:
     if profile_originals:
         webp_400 = ROOT / "assets" / "profile-400.webp"
         webp_800 = ROOT / "assets" / "profile-800.webp"
-        if not (webp_400.is_file() and webp_800.is_file()):
-            failures.append("Profile photo found, but profile-400.webp / profile-800.webp are missing")
+        jpg_800 = ROOT / "assets" / "profile-800.jpg"
+        if not (webp_400.is_file() and webp_800.is_file() and jpg_800.is_file()):
+            failures.append("Profile photo found, but profile-400.webp / profile-800.webp / profile-800.jpg are missing")
+        elif jpg_800.stat().st_size > 75 * 1024:
+            failures.append(f"assets/profile-800.jpg exceeds 75 KB budget ({jpg_800.stat().st_size} B)")
         else:
             print(
                 f"OK: Profile portrait resolved ({profile_originals[0].name} + "
                 f"profile-400.webp [{webp_400.stat().st_size} B], "
-                f"profile-800.webp [{webp_800.stat().st_size} B])"
+                f"profile-800.webp [{webp_800.stat().st_size} B], "
+                f"profile-800.jpg [{jpg_800.stat().st_size} B])"
             )
     else:
         print("INFO: No profile photo present in assets/ yet (monogram fallback active; drop assets/profile.jpg and re-run build.py)")

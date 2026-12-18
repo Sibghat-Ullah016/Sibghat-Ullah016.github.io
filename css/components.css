@@ -60,8 +60,8 @@
 }
 
 .btn-sm {
-  min-height: 40px;
-  padding: 0.48rem 0.85rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
   font-size: 0.84rem;
 }
 
@@ -157,7 +157,7 @@ html[data-theme="light"] .icon-moon {
   line-height: 1.3;
   letter-spacing: -0.015em;
   margin-bottom: 1rem;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--role-gradient);
   -webkit-background-clip: text;
   background-clip: text;
@@ -243,7 +243,7 @@ html[data-theme="light"] .icon-moon {
 .project-category {
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: var(--warm);
+  color: var(--warm-text);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.45rem;
@@ -257,7 +257,7 @@ html[data-theme="light"] .icon-moon {
 .project-subtitle {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--warm);
+  color: var(--warm-text);
   margin-bottom: 0.75rem;
 }
 
@@ -282,7 +282,7 @@ html[data-theme="light"] .icon-moon {
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .tag-list {
@@ -321,7 +321,7 @@ html[data-theme="light"] .icon-moon {
   font-size: 0.81rem;
   font-weight: 500;
   color: var(--text-secondary);
-  min-height: 36px;
+  min-height: 44px;
 }
 
 .inline-link:hover {
@@ -359,7 +359,7 @@ html[data-theme="light"] .icon-moon {
 }
 
 .metric-box.is-highlight .metric-value {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .metric-detail {
@@ -481,12 +481,12 @@ html[data-theme="light"] .icon-moon {
 
 .audit-item[data-tone="caution"] .audit-pill {
   background: var(--warm-soft);
-  color: var(--warm);
+  color: var(--warm-text);
 }
 
 .audit-item[data-tone="accent"] .audit-pill {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .audit-item-detail {
@@ -507,7 +507,7 @@ html[data-theme="light"] .icon-moon {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -528,7 +528,7 @@ html[data-theme="light"] .icon-moon {
 .filter-pill[aria-pressed="true"] {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Stack & Principles Cards */
@@ -561,7 +561,7 @@ html[data-theme="light"] .icon-moon {
 .stack-subtitle {
   font-family: var(--font-mono);
   font-size: 0.77rem;
-  color: var(--warm);
+  color: var(--warm-text);
   margin-bottom: 0.95rem;
 }
 
@@ -604,7 +604,7 @@ html[data-theme="light"] .icon-moon {
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
   background: var(--warm-soft);
-  color: var(--warm);
+  color: var(--warm-text);
 }
 
 /* Contact Cards & Footer Pills */
@@ -630,7 +630,7 @@ html[data-theme="light"] .icon-moon {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
@@ -644,7 +644,7 @@ html[data-theme="light"] .icon-moon {
 a.contact-pill:hover,
 button.contact-pill:hover {
   border-color: var(--border-hover);
-  color: var(--accent);
+  color: var(--accent-text);
   text-decoration: none;
   cursor: pointer;
 }
@@ -665,10 +665,11 @@ button.contact-pill:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: 0.82rem;
   color: var(--text-secondary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .breadcrumb:hover {
@@ -683,6 +684,97 @@ button.contact-pill:hover {
   gap: 0.75rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
+}
+
+/* Case Study Hero Minimalist Geometric Emblem Card */
+.case-emblem-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 220px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  background-image:
+    radial-gradient(circle 120px at 34% 34%, var(--accent-soft), transparent 72%),
+    radial-gradient(circle 110px at 68% 64%, var(--warm-soft), transparent 72%);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-emblem-card:hover {
+    border-color: var(--border-hover);
+  }
+}
+
+.case-emblem-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1.35rem 1.25rem;
+}
+
+.case-emblem-svg {
+  width: 108px;
+  height: 108px;
+  display: block;
+}
+
+.emblem-tick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--border-hover);
+  border-style: solid;
+  border-width: 0;
+}
+
+.emblem-tick-tl {
+  top: 10px;
+  left: 10px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.emblem-tick-tr {
+  top: 10px;
+  right: 10px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.emblem-tick-bl {
+  bottom: 10px;
+  left: 10px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.emblem-tick-br {
+  bottom: 10px;
+  right: 10px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.case-emblem-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.62rem 0.85rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 /* Native <dialog> Fullscreen Lightbox */
@@ -719,6 +811,11 @@ dialog.lightbox-dialog[open] {
   font-family: var(--font-mono);
   font-size: 0.79rem;
   color: var(--text-secondary);
+}
+
+.lightbox-header .icon-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .lightbox-hint {
@@ -786,5 +883,26 @@ dialog.lightbox-dialog[open] {
   .lightbox-body img {
     min-width: 0;
     max-width: 100%;
+    max-height: calc(92svh - 110px);
+    width: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-emblem-card {
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    justify-self: end;
+  }
+
+  .case-emblem-stage {
+    padding: 1.5rem;
+  }
+
+  .case-emblem-svg {
+    width: 132px;
+    height: 132px;
   }
 }

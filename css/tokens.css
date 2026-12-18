@@ -11,8 +11,8 @@
   --bg-elevated: #111216;
   --bg-subtle: #171920;
   --bg-code: rgba(91, 124, 250, 0.12);
-  --bg-glass: rgba(9, 9, 11, 0.78);
-  --bg-badge-glass: rgba(17, 18, 22, 0.82);
+  --bg-glass: rgba(9, 9, 11, 0.9);
+  --bg-badge-glass: rgba(17, 18, 22, 0.92);
 
   /* Crisp Low-Opacity Hairline Borders */
   --border: rgba(255, 255, 255, 0.08);
@@ -23,7 +23,7 @@
   /* Typography Ink Hierarchy */
   --text: #f4f4f5;
   --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --text-muted: #8b8b95;
 
   /* Editorial Monochrome Primary CTA */
   --cta-bg: #f4f4f5;
@@ -32,8 +32,10 @@
 
   /* Curated Accents: Editorial Cobalt + Muted Champagne */
   --accent: #5b7cfa;
+  --accent-text: #7893ff;
   --accent-soft: rgba(91, 124, 250, 0.14);
   --warm: #d4b483;
+  --warm-text: #d4b483;
   --warm-soft: rgba(212, 180, 131, 0.12);
 
   /* Semantic Status (Live availability dot + verified metrics) */
@@ -84,8 +86,8 @@
   --bg-elevated: #ffffff;
   --bg-subtle: #f3f1ed;
   --bg-code: rgba(37, 78, 219, 0.08);
-  --bg-glass: rgba(250, 249, 247, 0.84);
-  --bg-badge-glass: rgba(255, 255, 255, 0.88);
+  --bg-glass: rgba(250, 249, 247, 0.92);
+  --bg-badge-glass: rgba(255, 255, 255, 0.94);
 
   --border: rgba(17, 19, 24, 0.09);
   --border-hover: rgba(17, 19, 24, 0.18);
@@ -94,22 +96,24 @@
 
   --text: #111318;
   --text-secondary: #4b5563;
-  --text-muted: #6b7280;
+  --text-muted: #5b6370;
 
   --cta-bg: #111318;
   --cta-bg-hover: #1f232c;
   --cta-text: #faf9f7;
 
   --accent: #254edb;
+  --accent-text: #254edb;
   --accent-soft: rgba(37, 78, 219, 0.09);
   --warm: #b48a5a;
+  --warm-text: #855a2a;
   --warm-soft: rgba(180, 138, 90, 0.12);
 
-  --emerald: #059669;
-  --emerald-soft: rgba(5, 150, 105, 0.09);
-  --live-dot: #059669;
-  --live-dot-soft: rgba(5, 150, 105, 0.15);
-  --amber: #9a6b35;
+  --emerald: #047857;
+  --emerald-soft: rgba(4, 120, 87, 0.09);
+  --live-dot: #047857;
+  --live-dot-soft: rgba(4, 120, 87, 0.15);
+  --amber: #855a2a;
   --amber-soft: rgba(180, 138, 90, 0.14);
 
   --role-gradient: linear-gradient(95deg, #111318 0%, #254edb 55%, #9a6b35 100%);

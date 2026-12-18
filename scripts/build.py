@@ -120,6 +120,35 @@ def prepare_profile_media() -> dict:
             info["width"] = orig_w
             info["height"] = orig_h
 
+            # Emit compressed <=75 KB progressive JPEG fallback instead of referencing raw 1.46 MB original
+            jpg_w = min(800, orig_w)
+            jpg_h = int(round(orig_h * (jpg_w / float(orig_w))))
+            jpg_img = (
+                im.resize((jpg_w, jpg_h), Image.Resampling.LANCZOS)
+                if jpg_w < orig_w
+                else im
+            )
+            if jpg_img.mode != "RGB":
+                jpg_img = jpg_img.convert("RGB")
+            jpg_out = ASSETS_DIR / "profile-800.jpg"
+            for q in (82, 78, 74, 70, 66, 62):
+                jpg_img.save(
+                    jpg_out,
+                    format="JPEG",
+                    quality=q,
+                    optimize=True,
+                    progressive=True,
+                )
+                if jpg_out.stat().st_size <= 75 * 1024:
+                    break
+            info["fallback_src"] = "/assets/profile-800.jpg"
+            info["width"] = jpg_w
+            info["height"] = jpg_h
+            print(
+                f"PROFILE_JPG: {jpg_out.name} ({jpg_w}x{jpg_h}, "
+                f"{jpg_out.stat().st_size} bytes, q={q})"
+            )
+
             if features.check("webp"):
                 for target_w in (400, 800):
                     actual_w = min(target_w, orig_w)
@@ -146,7 +175,12 @@ def prepare_profile_media() -> dict:
     return info
 
 
-def render_portrait(media: dict, profile: dict, loading: str = "eager") -> str:
+def render_portrait(
+    media: dict,
+    profile: dict,
+    loading: str = "eager",
+    fetchpriority: str | None = None,
+) -> str:
     """Render natural <picture> portrait with explicit dimensions or clean monogram fallback."""
     if not media.get("exists"):
         return f"""<div class="portrait-ring">
@@ -165,6 +199,12 @@ def render_portrait(media: dict, profile: dict, loading: str = "eager") -> str:
             f'sizes="(max-width: 899px) 300px, 360px" />'
         )
 
+    prio_attr = (
+        f'\n                  fetchpriority="{esc(fetchpriority)}"'
+        if fetchpriority
+        else ""
+    )
+
     return f"""<div class="portrait-ring">
             <div class="portrait-frame">
               <picture>
@@ -174,12 +214,100 @@ def render_portrait(media: dict, profile: dict, loading: str = "eager") -> str:
                   alt="{esc(alt)}"
                   width="{media['width']}"
                   height="{media['height']}"
-                  loading="{esc(loading)}"
+                  loading="{esc(loading)}"{prio_attr}
                   decoding="async"
                 />
               </picture>
             </div>
           </div>"""
+
+
+def render_case_emblem(slug: str) -> str:
+    """Return a bespoke minimalist geometric emblem card for each case-study hero."""
+    emblems: dict[str, tuple[str, str]] = {
+        "fake-job-posting": (
+            "ML-01 · FRAUD SHIELD",
+            """<svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" stroke="var(--border-hover)" stroke-dasharray="3 5" />
+                <path d="M60 14 A46 46 0 0 1 103 44" stroke="var(--accent)" />
+                <path d="M60 106 A46 46 0 0 1 17 76" stroke="var(--warm)" />
+                <line x1="60" y1="8" x2="60" y2="16" stroke="var(--border-hover)" />
+                <line x1="60" y1="104" x2="60" y2="112" stroke="var(--border-hover)" />
+                <line x1="8" y1="60" x2="16" y2="60" stroke="var(--border-hover)" />
+                <line x1="104" y1="60" x2="112" y2="60" stroke="var(--border-hover)" />
+                <path d="M60 25 L87 35 V57 C87 74 75 88 60 95 C45 88 33 74 33 57 V35 Z" stroke="var(--text)" />
+                <circle cx="60" cy="58" r="15" stroke="var(--accent)" />
+                <path d="M54 58 L58 62 L67 53" stroke="var(--warm)" />
+                <circle cx="103" cy="44" r="2.2" fill="var(--accent)" stroke="none" />
+                <circle cx="17" cy="76" r="2.2" fill="var(--warm)" stroke="none" />
+              </svg>""",
+        ),
+        "ai-email-assistant": (
+            "SYS-02 · MAIL DAEMON",
+            """<svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="22" x2="48" y2="22" stroke="var(--border-hover)" />
+                <circle cx="18" cy="22" r="2" fill="var(--warm)" stroke="none" />
+                <rect x="16" y="30" width="76" height="54" rx="6" stroke="var(--text)" />
+                <path d="M18 34 L54 59 L90 34" stroke="var(--text)" />
+                <line x1="18" y1="80" x2="41" y2="57" stroke="var(--border-hover)" />
+                <line x1="67" y1="57" x2="73" y2="63" stroke="var(--border-hover)" />
+                <path d="M86 56 L104 62 V75 C104 86 96 94 86 99 C76 94 68 86 68 75 V62 Z" fill="var(--bg-elevated)" stroke="var(--accent)" />
+                <circle cx="86" cy="74" r="3.2" stroke="var(--warm)" />
+                <line x1="86" y1="77.5" x2="86" y2="85" stroke="var(--warm)" />
+                <line x1="16" y1="96" x2="54" y2="96" stroke="var(--border-hover)" stroke-dasharray="3 4" />
+              </svg>""",
+        ),
+        "docudigest": (
+            "PIPE-03 · DOCU DIGEST",
+            """<svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="16" y="20" width="44" height="58" rx="4" stroke="var(--border-hover)" />
+                <rect x="24" y="28" width="44" height="58" rx="4" fill="var(--bg-elevated)" stroke="var(--text)" />
+                <line x1="33" y1="42" x2="58" y2="42" stroke="var(--accent)" />
+                <line x1="33" y1="52" x2="55" y2="52" stroke="var(--border-hover)" />
+                <line x1="33" y1="62" x2="52" y2="62" stroke="var(--border-hover)" />
+                <line x1="33" y1="72" x2="47" y2="72" stroke="var(--warm)" />
+                <line x1="68" y1="44" x2="80" y2="57" stroke="var(--warm)" />
+                <line x1="68" y1="57" x2="76" y2="57" stroke="var(--accent)" />
+                <line x1="68" y1="70" x2="80" y2="57" stroke="var(--warm)" />
+                <polygon points="88,37 107,57 88,77 69,57" fill="var(--bg-elevated)" stroke="var(--accent)" />
+                <line x1="88" y1="37" x2="88" y2="77" stroke="var(--border-hover)" />
+                <polygon points="88,49 95,57 88,65 81,57" stroke="var(--warm)" />
+                <line x1="28" y1="98" x2="92" y2="98" stroke="var(--border-hover)" />
+                <circle cx="28" cy="98" r="2.2" fill="var(--border-hover)" stroke="none" />
+                <circle cx="60" cy="98" r="2.2" fill="var(--warm)" stroke="none" />
+                <circle cx="92" cy="98" r="2.2" fill="var(--accent)" stroke="none" />
+              </svg>""",
+        ),
+        "ai-telegram-bot": (
+            "BOT-04 · EDGE RELAY",
+            """<svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="60" cy="60" r="39" stroke="var(--border-hover)" stroke-dasharray="3 5" />
+                <circle cx="60" cy="60" r="21" stroke="var(--border)" />
+                <line x1="60" y1="47" x2="60" y2="27" stroke="var(--warm)" />
+                <line x1="71" y1="67" x2="88" y2="77" stroke="var(--accent)" />
+                <line x1="49" y1="67" x2="32" y2="77" stroke="var(--accent)" />
+                <circle cx="60" cy="21" r="6" fill="var(--bg-elevated)" stroke="var(--warm)" />
+                <circle cx="60" cy="21" r="2" fill="var(--warm)" stroke="none" />
+                <circle cx="93" cy="80" r="6" fill="var(--bg-elevated)" stroke="var(--text)" />
+                <circle cx="93" cy="80" r="2" fill="var(--accent)" stroke="none" />
+                <circle cx="27" cy="80" r="6" fill="var(--bg-elevated)" stroke="var(--text)" />
+                <circle cx="27" cy="80" r="2" fill="var(--accent)" stroke="none" />
+                <circle cx="60" cy="60" r="13" fill="var(--bg-elevated)" stroke="var(--accent)" />
+                <path d="M54 60 L66 54 L62 66 L59.5 61 Z" stroke="var(--text)" />
+              </svg>""",
+        ),
+    }
+    codename, svg = emblems.get(slug, emblems["fake-job-posting"])
+    return f"""          <aside class="case-emblem-card" aria-label="{esc(codename)}">
+            <div class="case-emblem-stage">
+              <span class="emblem-tick emblem-tick-tl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-tr" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-bl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-br" aria-hidden="true"></span>
+              {svg}
+            </div>
+            <div class="case-emblem-footer">{esc(codename)}</div>
+          </aside>"""
 
 
 def render_svg_diagram(diagram_type: str) -> str:
@@ -362,12 +490,32 @@ def render_page(
     main_html: str,
     extra_scripts: list[str] | None = None,
     og_image: str | None = None,
+    og_image_alt: str | None = None,
+    noindex: bool = False,
+    json_ld: dict | None = None,
 ) -> str:
     site = data["site"]
     profile = data["profile"]
     links = profile["links"]
     canonical_url = site["baseUrl"].rstrip("/") + canonical_path
     og_img_url = site["baseUrl"].rstrip("/") + (og_image or site["defaultOgImage"])
+    og_alt = og_image_alt or f"{profile['name']} — {profile['positioning']} social card"
+
+    canonical_or_robots_html = (
+        '<meta name="robots" content="noindex, follow" />'
+        if noindex
+        else f'<link rel="canonical" href="{esc(canonical_url)}" />'
+    )
+
+    json_ld_html = ""
+    if json_ld:
+        ld_str = json.dumps(json_ld, ensure_ascii=False, indent=2).replace("</", "<\\/")
+        json_ld_html = (
+            '\n  <!-- Structured Data (JSON-LD) -->\n'
+            '  <script type="application/ld+json">\n'
+            f"{ld_str}\n"
+            "  </script>"
+        )
 
     nav_items = [
         ("home", "Home", "/"),
@@ -400,7 +548,7 @@ def render_page(
   <meta name="author" content="{esc(profile['name'])}" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="{esc(site['themeColorDark'])}" />
-  <link rel="canonical" href="{esc(canonical_url)}" />
+  {canonical_or_robots_html}
 
   <!-- OpenGraph Metadata -->
   <meta property="og:type" content="website" />
@@ -408,12 +556,16 @@ def render_page(
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:image" content="{esc(og_img_url)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{esc(og_alt)}" />
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(description)}" />
   <meta name="twitter:image" content="{esc(og_img_url)}" />
+  <meta name="twitter:image:alt" content="{esc(og_alt)}" />{json_ld_html}
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="{FAVICON_URI}" />
@@ -421,7 +573,7 @@ def render_page(
   <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 
   <!-- Prevent dark/light theme flash before paint -->
   <script>
@@ -449,7 +601,6 @@ def render_page(
 <body>
   <div class="bg-ambient" aria-hidden="true">
     <div class="bg-grid"></div>
-    <div class="bg-grid-shimmer"></div>
     <div class="bg-aurora"></div>
   </div>
 
@@ -610,7 +761,9 @@ def build_home(data: dict, profile_media: dict) -> str:
         f"<li>{esc(m)}</li>" for m in flagship["cardMetrics"]
     )
     systems_cards = "\n".join(render_project_card(p) for p in systems)
-    portrait_html = render_portrait(profile_media, profile, loading="eager")
+    portrait_html = render_portrait(
+        profile_media, profile, loading="eager", fetchpriority="high"
+    )
 
     main_html = f"""    <section class="hero-section">
       <div class="container">
@@ -676,7 +829,6 @@ def build_home(data: dict, profile_media: dict) -> str:
         <article class="spotlight-card" data-reveal>
           <div class="spotlight-header">
             <div>
-              <span class="eyebrow">{esc(flagship['badge'])}</span>
               <h3 class="project-title" style="font-size:1.55rem;">{esc(flagship['title'])}</h3>
               <p class="project-subtitle">{esc(flagship['subtitle'])}</p>
               <p class="project-summary" style="max-width:66ch;">{render_inline(flagship['shortSummary'])}</p>
@@ -734,6 +886,47 @@ def build_home(data: dict, profile_media: dict) -> str:
       </div>
     </section>"""
 
+    base_url = data["site"]["baseUrl"].rstrip("/")
+    home_json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "@id": f"{base_url}/#person",
+                "name": profile["name"],
+                "jobTitle": profile["positioning"],
+                "description": profile["thesis"],
+                "url": f"{base_url}/",
+                "sameAs": [links["github"], links["linkedin"]],
+                "alumniOf": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "University of Sargodha",
+                },
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Sargodha",
+                    "addressCountry": "PK",
+                },
+                "knowsAbout": [
+                    "Applied Machine Learning",
+                    "PyTorch",
+                    "scikit-learn",
+                    "Python Systems Engineering",
+                    "Probability Calibration",
+                    "IMAP/SMTP Automation",
+                ],
+            },
+            {
+                "@type": "WebSite",
+                "@id": f"{base_url}/#website",
+                "url": f"{base_url}/",
+                "name": f"{profile['name']} — {profile['positioning']}",
+                "description": profile["thesis"],
+                "author": {"@id": f"{base_url}/#person"},
+            },
+        ],
+    }
+
     return render_page(
         data,
         title=f"{profile['name']} — {profile['positioning']}",
@@ -741,6 +934,7 @@ def build_home(data: dict, profile_media: dict) -> str:
         canonical_path="/",
         active_nav="home",
         main_html=main_html,
+        json_ld=home_json_ld,
     )
 
 
@@ -867,7 +1061,7 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
                 alt="{esc(d['alt'])}"
                 width="{d['width']}"
                 height="{d['height']}"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
             </picture>
@@ -885,7 +1079,7 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
       </div>
       <div class="lightbox-hint">Scroll horizontally or vertically to inspect fine diagram labels on mobile screens. Press Esc to close.</div>
       <div class="lightbox-body">
-        <img src="{esc(d['pngSrc'])}" alt="{esc(d['alt'])}" width="{d['width']}" height="{d['height']}" />
+        <img data-src="{esc(d['pngSrc'])}" alt="{esc(d['alt'])}" width="{d['width']}" height="{d['height']}" decoding="async" />
       </div>
     </dialog>"""
     else:
@@ -1034,22 +1228,30 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
     second_narrative_title = "Architecture &amp; Hardware Tradeoffs" if project.get("tradeoffs") else "System Architecture Summary"
     second_narrative_body = project.get("tradeoffs") or project.get("architectureSummary", "")
 
+    emblem_html = render_case_emblem(project["slug"])
+
     main_html = f"""    <section class="page-header">
       <div class="container">
         <a class="breadcrumb" href="/projects/">
           {icon("arrow-left", "icon-sm")}<span>Back to Projects</span>
         </a>
-        <div>
-          <span class="eyebrow">{esc(project['badge'])}</span>
-        </div>
-        <h1 class="page-title">{esc(project['title'])}</h1>
-        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">{esc(project['subtitle'])}</p>
-        <p class="page-lead">{render_inline(project['shortSummary'])}</p>
+        <div class="case-hero-grid">
+          <div class="case-hero-copy">
+            <div>
+              <span class="eyebrow">{esc(project['badge'])}</span>
+            </div>
+            <h1 class="page-title">{esc(project['title'])}</h1>
+            <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">{esc(project['subtitle'])}</p>
+            <p class="page-lead">{render_inline(project['shortSummary'])}</p>
 
-        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack">{tags_li}</ul>
+            <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack">{tags_li}</ul>
 
-        <div class="cta-row">
-          {actions_html}
+            <div class="cta-row">
+              {actions_html}
+            </div>
+          </div>
+
+{emblem_html}
         </div>
       </div>
     </section>
@@ -1097,14 +1299,35 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
       </div>
     </section>{lightbox_html}"""
 
+    base_url = data["site"]["baseUrl"].rstrip("/")
+    meta_desc = (project.get("metaDescription") or project["shortSummary"]).replace("`", "")
+    project_json_ld: dict = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": project["title"],
+        "description": meta_desc,
+        "url": f"{base_url}/projects/{project['slug']}/",
+        "codeRepository": project["repoUrl"],
+        "programmingLanguage": "Python",
+        "keywords": project.get("tags", []),
+        "author": {
+            "@type": "Person",
+            "name": profile["name"],
+            "url": f"{base_url}/",
+        },
+    }
+    if project.get("releaseTag"):
+        project_json_ld["softwareVersion"] = project["releaseTag"]
+
     return render_page(
         data,
         title=f"{project['title']} — Case Study | {profile['name']}",
-        description=project["shortSummary"].replace("`", ""),
+        description=meta_desc,
         canonical_path=f"/projects/{project['slug']}/",
         active_nav="projects",
         main_html=main_html,
         extra_scripts=extra_scripts,
+        json_ld=project_json_ld,
     )
 
 
@@ -1349,7 +1572,34 @@ def build_404(data: dict) -> str:
         canonical_path="/404.html",
         active_nav="",
         main_html=main_html,
+        noindex=True,
     )
+
+
+def build_sitemap(data: dict) -> str:
+    base_url = data["site"]["baseUrl"].rstrip("/")
+    routes = [
+        ("/", "1.0"),
+        ("/projects/", "0.9"),
+        *[(f"/projects/{p['slug']}/", "0.85") for p in data["projects"]],
+        ("/about/", "0.8"),
+        ("/contact/", "0.8"),
+    ]
+    entries = "\n".join(
+        f"  <url>\n    <loc>{esc(base_url + path)}</loc>\n    <priority>{prio}</priority>\n  </url>"
+        for path, prio in routes
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</urlset>\n"
+    )
+
+
+def build_robots(data: dict) -> str:
+    base_url = data["site"]["baseUrl"].rstrip("/")
+    return f"User-agent: *\nAllow: /\n\nSitemap: {base_url}/sitemap.xml\n"
 
 
 def write_output(rel_path: str, content: str) -> None:
@@ -1378,7 +1628,9 @@ def main() -> None:
     write_output("about/index.html", build_about(data, profile_media))
     write_output("contact/index.html", build_contact(data))
     write_output("404.html", build_404(data))
-    print(f"BUILD COMPLETE: {5 + len(projects)} static HTML pages generated.")
+    write_output("sitemap.xml", build_sitemap(data))
+    write_output("robots.txt", build_robots(data))
+    print(f"BUILD COMPLETE: {5 + len(projects)} static HTML pages + sitemap.xml + robots.txt generated.")
 
 
 if __name__ == "__main__":

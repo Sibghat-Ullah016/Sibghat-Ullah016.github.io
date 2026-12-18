@@ -13,6 +13,17 @@
     const heading = document.querySelector("[data-type-once]");
     if (!heading || prefersReducedMotion) return;
 
+    try {
+      if (window.sessionStorage && sessionStorage.getItem("su-hero-typed")) {
+        return;
+      }
+      if (window.sessionStorage) {
+        sessionStorage.setItem("su-hero-typed", "1");
+      }
+    } catch (_e) {
+      // Ignore storage errors in restricted browsing modes
+    }
+
     const fullText = (heading.textContent || "").trim();
     if (!fullText) return;
 
@@ -93,7 +104,8 @@
   }
 
   /* ------------------------------------------------------------------
-     3. Desktop Pointer-Tracking Card Spotlight (rAF-throttled)
+     3. Desktop Pointer-Tracking Card Spotlight (Active card only, rAF)
+        Disabled on touch/coarse pointers; caches rect on pointerenter.
      ------------------------------------------------------------------ */
   function initCardSpotlight() {
     if (prefersReducedMotion) return;
@@ -111,19 +123,34 @@
 
     surfaces.forEach(function (surface) {
       let rafId = 0;
+      let cachedRect = null;
       let latestX = 0;
       let latestY = 0;
 
+      surface.addEventListener("pointerenter", function () {
+        cachedRect = surface.getBoundingClientRect();
+      });
+
       surface.addEventListener("pointermove", function (evt) {
-        const rect = surface.getBoundingClientRect();
-        latestX = evt.clientX - rect.left;
-        latestY = evt.clientY - rect.top;
+        if (!cachedRect) {
+          cachedRect = surface.getBoundingClientRect();
+        }
+        latestX = evt.clientX - cachedRect.left;
+        latestY = evt.clientY - cachedRect.top;
         if (!rafId) {
           rafId = window.requestAnimationFrame(function () {
             surface.style.setProperty("--mx", latestX.toFixed(1) + "px");
             surface.style.setProperty("--my", latestY.toFixed(1) + "px");
             rafId = 0;
           });
+        }
+      });
+
+      surface.addEventListener("pointerleave", function () {
+        cachedRect = null;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
         }
       });
     });

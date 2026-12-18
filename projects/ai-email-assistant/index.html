@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Email Assistant — Case Study | Sibghat Ullah</title>
-  <meta name="description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta name="description" content="Fail-closed Python IMAP/SMTP triage daemon with RFC-3834 loop prevention, BODY.PEEK[] reads, Pydantic gating, Message-ID dedup, and 120s cooldowns." />
   <meta name="author" content="Sibghat Ullah" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#09090B" />
@@ -14,14 +14,42 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sibghat-ullah016.github.io/projects/ai-email-assistant/" />
   <meta property="og:title" content="AI Email Assistant — Case Study | Sibghat Ullah" />
-  <meta property="og:description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta property="og:description" content="Fail-closed Python IMAP/SMTP triage daemon with RFC-3834 loop prevention, BODY.PEEK[] reads, Pydantic gating, Message-ID dedup, and 120s cooldowns." />
   <meta property="og:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer social card" />
 
   <!-- Twitter Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Email Assistant — Case Study | Sibghat Ullah" />
-  <meta name="twitter:description" content="Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, BODY.PEEK[] non-destructive inspection, fail-closed Pydantic classification, persistent Message-ID deduplication, 120s per-recipient burst cooldowns, and financial/legal prompt-injection guardrails." />
+  <meta name="twitter:description" content="Fail-closed Python IMAP/SMTP triage daemon with RFC-3834 loop prevention, BODY.PEEK[] reads, Pydantic gating, Message-ID dedup, and 120s cooldowns." />
   <meta name="twitter:image" content="https://sibghat-ullah016.github.io/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="Sibghat Ullah — Applied AI/ML &amp; Python Systems Engineer social card" />
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "AI Email Assistant",
+  "description": "Fail-closed Python IMAP/SMTP triage daemon with RFC-3834 loop prevention, BODY.PEEK[] reads, Pydantic gating, Message-ID dedup, and 120s cooldowns.",
+  "url": "https://sibghat-ullah016.github.io/projects/ai-email-assistant/",
+  "codeRepository": "https://github.com/Sibghat-Ullah016/Ai-email-assistant",
+  "programmingLanguage": "Python",
+  "keywords": [
+    "Python",
+    "IMAP / SMTP",
+    "Pydantic",
+    "RFC-3834",
+    "Guardrails"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Sibghat Ullah",
+    "url": "https://sibghat-ullah016.github.io/"
+  }
+}
+  </script>
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%235B7CFA' stroke-opacity='0.55' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='ui-monospace,Menlo,Consolas,monospace' font-size='26' font-weight='700' fill='%23F4F4F5'%3ESU%3C/text%3E%3C/svg%3E" />
@@ -29,7 +57,7 @@
   <!-- Editorial Typography (Inter + JetBrains Mono with swap fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
 
   <!-- Prevent dark/light theme flash before paint -->
   <script>
@@ -60,7 +88,6 @@
 <body>
   <div class="bg-ambient" aria-hidden="true">
     <div class="bg-grid"></div>
-    <div class="bg-grid-shimmer"></div>
     <div class="bg-aurora"></div>
   </div>
 
@@ -125,17 +152,43 @@
         <a class="breadcrumb" href="/projects/">
           <svg class="icon icon-arrow-left icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>Back to Projects</span>
         </a>
-        <div>
-          <span class="eyebrow">Systems Case Study #02 · Autonomous Mail Daemon</span>
-        </div>
-        <h1 class="page-title">AI Email Assistant</h1>
-        <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">Fail-Closed Python IMAP/SMTP Triage Daemon</p>
-        <p class="page-lead">Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, <code>BODY.PEEK[]</code> non-destructive inspection, fail-closed Pydantic classification, persistent <code>Message-ID</code> deduplication, <code>120s</code> per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.</p>
+        <div class="case-hero-grid">
+          <div class="case-hero-copy">
+            <div>
+              <span class="eyebrow">Systems Case Study #02 · Autonomous Mail Daemon</span>
+            </div>
+            <h1 class="page-title">AI Email Assistant</h1>
+            <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">Fail-Closed Python IMAP/SMTP Triage Daemon</p>
+            <p class="page-lead">Autonomous Python IMAP/SMTP triage daemon featuring RFC-3834 auto-reply loop prevention, <code>BODY.PEEK[]</code> non-destructive inspection, fail-closed Pydantic classification, persistent <code>Message-ID</code> deduplication, <code>120s</code> per-recipient burst cooldowns, and financial/legal prompt-injection guardrails.</p>
 
-        <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>Python</li><li>IMAP / SMTP</li><li>Pydantic</li><li>RFC-3834</li><li>Guardrails</li></ul>
+            <ul class="tag-list" style="margin-top:1.25rem;" aria-label="Project stack"><li>Python</li><li>IMAP / SMTP</li><li>Pydantic</li><li>RFC-3834</li><li>Guardrails</li></ul>
 
-        <div class="cta-row">
-          <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/Ai-email-assistant" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
+            <div class="cta-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Sibghat-Ullah016/Ai-email-assistant" target="_blank" rel="noopener noreferrer"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg><span>GitHub Repository</span></a>
+            </div>
+          </div>
+
+          <aside class="case-emblem-card" aria-label="SYS-02 · MAIL DAEMON">
+            <div class="case-emblem-stage">
+              <span class="emblem-tick emblem-tick-tl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-tr" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-bl" aria-hidden="true"></span>
+              <span class="emblem-tick emblem-tick-br" aria-hidden="true"></span>
+              <svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="22" x2="48" y2="22" stroke="var(--border-hover)" />
+                <circle cx="18" cy="22" r="2" fill="var(--warm)" stroke="none" />
+                <rect x="16" y="30" width="76" height="54" rx="6" stroke="var(--text)" />
+                <path d="M18 34 L54 59 L90 34" stroke="var(--text)" />
+                <line x1="18" y1="80" x2="41" y2="57" stroke="var(--border-hover)" />
+                <line x1="67" y1="57" x2="73" y2="63" stroke="var(--border-hover)" />
+                <path d="M86 56 L104 62 V75 C104 86 96 94 86 99 C76 94 68 86 68 75 V62 Z" fill="var(--bg-elevated)" stroke="var(--accent)" />
+                <circle cx="86" cy="74" r="3.2" stroke="var(--warm)" />
+                <line x1="86" y1="77.5" x2="86" y2="85" stroke="var(--warm)" />
+                <line x1="16" y1="96" x2="54" y2="96" stroke="var(--border-hover)" stroke-dasharray="3 4" />
+              </svg>
+            </div>
+            <div class="case-emblem-footer">SYS-02 · MAIL DAEMON</div>
+          </aside>
         </div>
       </div>
     </section>
