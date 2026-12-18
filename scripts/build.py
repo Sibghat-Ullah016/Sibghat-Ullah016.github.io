@@ -222,8 +222,8 @@ def render_portrait(
           </div>"""
 
 
-def render_case_emblem(slug: str) -> str:
-    """Return a bespoke minimalist geometric emblem card for each case-study hero."""
+def render_case_emblem(slug: str) -> tuple[str, str]:
+    """Return (mobile 56x56 icon tile HTML, desktop emblem card HTML) for each case study."""
     emblems: dict[str, tuple[str, str]] = {
         "fake-job-posting": (
             "ML-01 · FRAUD SHIELD",
@@ -298,7 +298,10 @@ def render_case_emblem(slug: str) -> str:
         ),
     }
     codename, svg = emblems.get(slug, emblems["fake-job-posting"])
-    return f"""          <aside class="case-emblem-card" aria-label="{esc(codename)}">
+    mobile_tile = f"""<div class="case-emblem-tile" aria-hidden="true">
+                {svg}
+              </div>"""
+    desktop_card = f"""          <aside class="case-emblem-card" aria-label="{esc(codename)}">
             <div class="case-emblem-stage">
               <span class="emblem-tick emblem-tick-tl" aria-hidden="true"></span>
               <span class="emblem-tick emblem-tick-tr" aria-hidden="true"></span>
@@ -308,6 +311,7 @@ def render_case_emblem(slug: str) -> str:
             </div>
             <div class="case-emblem-footer">{esc(codename)}</div>
           </aside>"""
+    return mobile_tile, desktop_card
 
 
 def render_svg_diagram(diagram_type: str) -> str:
@@ -464,11 +468,11 @@ def render_email_buttons(data: dict, compact: bool = False) -> str:
     d = esc(ep["domain"])
     if compact:
         return (
-            f'<button type="button" class="contact-pill" data-email-open data-u="{u}" data-d="{d}" '
-            f'aria-label="Compose email via Gmail">{icon("mail", "icon-sm")}<span>Gmail / Email</span></button>'
-            f'<button type="button" class="contact-pill" data-email-copy data-u="{u}" data-d="{d}" '
+            f'<li><button type="button" class="contact-pill" data-email-open data-u="{u}" data-d="{d}" '
+            f'aria-label="Compose email">{icon("mail", "icon-sm")}<span>Email</span></button></li>\n'
+            f'          <li><button type="button" class="contact-pill" data-email-copy data-u="{u}" data-d="{d}" '
             f'aria-label="Copy email address to clipboard">{icon("copy", "icon-sm")}'
-            f'<span data-copy-label>Copy Email</span></button>'
+            f'<span data-copy-label>Copy Email</span></button></li>'
         )
     return (
         f'<div class="cta-row">'
@@ -660,9 +664,12 @@ def render_page(
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <div>
-          <strong style="font-size:1.05rem;">{esc(profile['name'])}</strong>
-          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">{esc(profile['positioning'])}</p>
+        <div class="footer-brand">
+          <span class="brand-badge" aria-hidden="true">{esc(profile['monogram'])}</span>
+          <div>
+            <strong style="font-size:1.05rem;">{esc(profile['name'])}</strong>
+            <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">{esc(profile['positioning'])}</p>
+          </div>
         </div>
 
         <ul class="footer-links" aria-label="Footer contact and social links">
@@ -676,8 +683,8 @@ def render_page(
               {icon("linkedin", "icon-sm")}<span>LinkedIn</span>
             </a>
           </li>
-          <li>{render_email_buttons(data, compact=True)}</li>
-          <li>
+          {render_email_buttons(data, compact=True)}
+          <li class="footer-location">
             <span class="contact-meta-pill">
               {icon("map-pin", "icon-sm")}<span>{esc(profile['location'])}</span>
             </span>
@@ -686,7 +693,7 @@ def render_page(
       </div>
 
       <div class="footer-bottom">
-        <span>{esc(profile['name'])} · {esc(profile['location'])}</span>
+        <span>{esc(profile['name'])}</span>
         <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
       </div>
     </div>
@@ -1228,7 +1235,7 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
     second_narrative_title = "Architecture &amp; Hardware Tradeoffs" if project.get("tradeoffs") else "System Architecture Summary"
     second_narrative_body = project.get("tradeoffs") or project.get("architectureSummary", "")
 
-    emblem_html = render_case_emblem(project["slug"])
+    emblem_tile_html, emblem_card_html = render_case_emblem(project["slug"])
 
     main_html = f"""    <section class="page-header">
       <div class="container">
@@ -1238,9 +1245,12 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
         <div class="case-hero-grid">
           <div class="case-hero-copy">
             <div>
-              <span class="eyebrow">{esc(project['badge'])}</span>
+              <span class="eyebrow case-hero-eyebrow">{esc(project['badge'])}</span>
             </div>
-            <h1 class="page-title">{esc(project['title'])}</h1>
+            <div class="case-title-row">
+              {emblem_tile_html}
+              <h1 class="page-title">{esc(project['title'])}</h1>
+            </div>
             <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">{esc(project['subtitle'])}</p>
             <p class="page-lead">{render_inline(project['shortSummary'])}</p>
 
@@ -1251,7 +1261,7 @@ def build_case_study(data: dict, project: dict, prev_proj: dict, next_proj: dict
             </div>
           </div>
 
-{emblem_html}
+{emblem_card_html}
         </div>
       </div>
     </section>

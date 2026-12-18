@@ -158,9 +158,27 @@
         <div class="case-hero-grid">
           <div class="case-hero-copy">
             <div>
-              <span class="eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
+              <span class="eyebrow case-hero-eyebrow">Flagship Case Study #01 · Deployed Production ML</span>
             </div>
-            <h1 class="page-title">Fake Job Posting Detector</h1>
+            <div class="case-title-row">
+              <div class="case-emblem-tile" aria-hidden="true">
+                <svg class="case-emblem-svg" viewBox="0 0 120 120" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="60" cy="60" r="46" stroke="var(--border-hover)" stroke-dasharray="3 5" />
+                <path d="M60 14 A46 46 0 0 1 103 44" stroke="var(--accent)" />
+                <path d="M60 106 A46 46 0 0 1 17 76" stroke="var(--warm)" />
+                <line x1="60" y1="8" x2="60" y2="16" stroke="var(--border-hover)" />
+                <line x1="60" y1="104" x2="60" y2="112" stroke="var(--border-hover)" />
+                <line x1="8" y1="60" x2="16" y2="60" stroke="var(--border-hover)" />
+                <line x1="104" y1="60" x2="112" y2="60" stroke="var(--border-hover)" />
+                <path d="M60 25 L87 35 V57 C87 74 75 88 60 95 C45 88 33 74 33 57 V35 Z" stroke="var(--text)" />
+                <circle cx="60" cy="58" r="15" stroke="var(--accent)" />
+                <path d="M54 58 L58 62 L67 53" stroke="var(--warm)" />
+                <circle cx="103" cy="44" r="2.2" fill="var(--accent)" stroke="none" />
+                <circle cx="17" cy="76" r="2.2" fill="var(--warm)" stroke="none" />
+              </svg>
+              </div>
+              <h1 class="page-title">Fake Job Posting Detector</h1>
+            </div>
             <p class="project-subtitle" style="margin-top:0.45rem;font-size:0.95rem;">2-Layer Hybrid ML + Policy Guardrail System</p>
             <p class="page-lead">End-to-end fraud detection pipeline combining a leakage-free PyTorch MLP classifier with an independent deterministic scam-policy guardrail, packaged as a 5.27 MB SHA-256 verified artifact running in ~121 ms on CPU.</p>
 
@@ -384,9 +402,12 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <div>
-          <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
-          <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+        <div class="footer-brand">
+          <span class="brand-badge" aria-hidden="true">SU</span>
+          <div>
+            <strong style="font-size:1.05rem;">Sibghat Ullah</strong>
+            <p class="section-desc" style="margin-top:0.2rem;font-size:0.88rem;">Applied AI/ML &amp; Python Systems Engineer</p>
+          </div>
         </div>
 
         <ul class="footer-links" aria-label="Footer contact and social links">
@@ -400,8 +421,9 @@
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span>
             </a>
           </li>
-          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email via Gmail"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Gmail / Email</span></button><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
-          <li>
+          <li><button type="button" class="contact-pill" data-email-open data-u="sibi76646" data-d="gmail.com" aria-label="Compose email"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></button></li>
+          <li><button type="button" class="contact-pill" data-email-copy data-u="sibi76646" data-d="gmail.com" aria-label="Copy email address to clipboard"><svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-copy-label>Copy Email</span></button></li>
+          <li class="footer-location">
             <span class="contact-meta-pill">
               <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sargodha, Pakistan</span>
             </span>
@@ -410,7 +432,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>Sibghat Ullah · Sargodha, Pakistan</span>
+        <span>Sibghat Ullah</span>
         <span>Pre-rendered Static HTML5 / Modular CSS3 / Vanilla JS · GitHub Pages</span>
       </div>
     </div>

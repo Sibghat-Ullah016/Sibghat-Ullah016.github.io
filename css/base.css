@@ -105,10 +105,10 @@ code,
 
 :not(pre) > code {
   font-size: 0.84em;
-  padding: 0.14em 0.42em;
+  padding: 0.1em 0.38em;
   border-radius: 5px;
   background: var(--bg-code);
-  border: 1px solid var(--border-code);
+  border: none;
   color: var(--accent-text);
   word-break: break-word;
 }
